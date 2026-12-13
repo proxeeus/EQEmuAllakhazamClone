@@ -1,8 +1,15 @@
 <?php
 
 $name = (isset($_GET['name']) ? addslashes($_GET['name']) : '');
-$order = (isset($_GET['order']) ? addslashes($_GET["order"]) : 'name');
+$order = (isset($_GET['order']) && in_array($_GET['order'], ['name', 'class', 'race', 'level', 'id', 'loottable_id'], true) ? $_GET['order'] : 'name');
 $mode = (isset($_GET['mode']) ? addslashes($_GET["mode"]) : 'npcs');
+
+// The NPCs ticked in the list, and which of the buttons was pressed.
+$selected_npcs = array_map('intval', isset($_POST['npc']) ? (array)$_POST['npc'] : []);
+$submitDetailCSV  = isset($_POST['submitDetailCSV']);
+$submitDetailMaps = isset($_POST['submitDetailMaps']);
+$submitDetail     = isset($_POST['submitDetail']) || $submitDetailCSV || $submitDetailMaps;
+$page_url = "?a=zone_named&name=" . urlencode($name) . "&mode=npcs";
 
 if ($display_named_npcs_info == FALSE) {
     header("Location: index.php");
@@ -49,37 +56,23 @@ if (file_exists($maps_dir . $name . ".jpg")) {
 }
 $print_buffer .= "</tr></table>";
 
-function isChecked($id)
-{
-    for ($i = 0; $i < count($_POST["npc"]); $i++) {
-        if ($id == $_POST["npc"][$i]) return true;
-    }
-}
-
-if (isset($submitDetailCSV)) {
-    $submitDetail = true;
-    $liste = "";
-    $sep = "";
-    foreach ($_POST["npc"] as $id) {
-        $liste = $liste . $sep . $id;
-        $sep = ":";
-    }
-    $print_buffer .= "<iframe src=zonenamedscsv.php?name=$name&liste=$liste
+if ($submitDetailCSV) {
+    $liste = implode(":", $selected_npcs);
+    $print_buffer .= "<iframe src=\"zonenamedscsv.php?name=$name&liste=$liste\"
                 width=0
                 border=0 frameborder=0  
                 height=0>
          </iframe>";
 }
 
-if (isset($submitDetailMaps)) {
-    $submitDetail = true;
+if ($submitDetailMaps) {
     $print_buffer .= "<p><b>Map file's entries</b><p>";
     $print_buffer .= "<table border=0><tr><td bgcolor=white>";
     $v = "";
-    for ($i = 0; $i < count($_POST["npc"]); $i++) {
+    foreach ($selected_npcs as $npc_id) {
         $query = "SELECT $npc_types_table.*
             FROM $npc_types_table
-            WHERE $npc_types_table.id=" . $_POST["npc"][$i];
+            WHERE $npc_types_table.id=" . $npc_id;
         $mymob = GetRowByQuery($query);
 
         $query = "
@@ -95,7 +88,7 @@ if (isset($submitDetailMaps)) {
                 $spawn2_table,
                 $spawn_group_table
             WHERE
-                $spawn_entry_table.npcID = " . $_POST["npc"][$i] . "
+                $spawn_entry_table.npcID = " . $npc_id . "
             AND $spawn_entry_table.spawngroupID = $spawn2_table.spawngroupID
             AND $spawn2_table.zone = '$name'
             AND $spawn_entry_table.spawngroupID = $spawn_group_table.id
@@ -112,7 +105,7 @@ if (isset($submitDetailMaps)) {
     $print_buffer .= "</td></tr></table><p>";
 }
 
-if (isset($submitDetail)) {
+if ($submitDetail) {
     $print_buffer .= "<p><b>Detailled List</b>";
     $print_buffer .= "<p><table border=1><tr>";
     if ($ZoneDebug == TRUE) {
@@ -125,12 +118,12 @@ if (isset($submitDetail)) {
     $print_buffer .= "<td class=tab_title>Spawn points</td>";
     $print_buffer .= "<td class=tab_title>Drops</td>";
     $print_buffer .= "</tr>";
-    for ($i = 0; $i < count($_POST["npc"]); $i++) {
+    foreach ($selected_npcs as $npc_id) {
         $print_buffer .= "<tr valign=top>";
-        $query = "SELECT * FROM $npc_types_table WHERE $npc_types_table.id=" . $_POST["npc"][$i];
+        $query = "SELECT * FROM $npc_types_table WHERE $npc_types_table.id=" . $npc_id;
         $mymob = GetRowByQuery($query);
         if ($ZoneDebug == TRUE) {
-            $print_buffer .= "<td align=center>" . $_POST["npc"][$i] . "</td>";
+            $print_buffer .= "<td align=center>" . $npc_id . "</td>";
         }
         $print_buffer .= "<td><a href=?a=npc&id=" . $mymob["id"] . ">" . str_replace(array('_', '#'), ' ', $mymob["name"]) . "</a></td>";
         $print_buffer .= "<td>" . $dbiracenames[$mymob["race"]] . "</td>";
@@ -151,7 +144,7 @@ if (isset($submitDetail)) {
                 $spawn2_table,
                 $spawn_group_table
             WHERE
-                $spawn_entry_table.npcID = " . $_POST["npc"][$i] . "
+                $spawn_entry_table.npcID = " . $npc_id . "
             AND $spawn_entry_table.spawngroupID = $spawn2_table.spawngroupID
             AND $spawn2_table.zone = '$name'
             AND $spawn_entry_table.spawngroupID = $spawn_group_table.id
@@ -193,7 +186,7 @@ if (isset($submitDetail)) {
                 $print_buffer .= "<td>";
                 $sep = "";
                 while ($row = mysqli_fetch_array($result)) {
-                    $print_buffer .= "$sep<a href=?a=item&id=" . $row["id"] . ">" . $row["Name"] . "</a>";
+                    $print_buffer .= "$sep<a href=?a=item&id=" . $row["id"] . ">" . $row["name"] . "</a>";
                     $print_buffer .= ", " . $dbitypes[$row["itemtype"]];
                     $sep = "<br>";
                 }
@@ -242,29 +235,29 @@ if ($mode == "npcs") {
     $query .= " ORDER BY $order";
     $result = db_mysql_query($query) or message_die('zone.php', 'MYSQL_QUERY', $query, mysqli_error());
     $print_buffer .= "<p><b>Bestiary</b><p><table border=1><tr>";
-    $print_buffer .= "<form method=POST action=$PHP_SELF>";
+    $print_buffer .= "<form method=POST action=\"$page_url\">";
     $print_buffer .= "<input type=submit name=submitDetail value=\"Detailled List\" class=form>";
     $print_buffer .= "&nbsp;<input type=submit name=submitDetailCSV value=\"Detailled List CSV\" class=form>";
     $print_buffer .= "&nbsp;<input type=submit name=submitDetailMaps value=\"Export map entries\" class=form>";
     $print_buffer .= "<input type=hidden name=name value=$name>";
     if ($ZoneDebug == TRUE) {
-        $print_buffer .= "<td class=tab_title><a href=$PHP_SELF?name=$name&order=id>Id</a></td>";
+        $print_buffer .= "<td class=tab_title><a href=$page_url&order=id>Id</a></td>";
     }
-    $print_buffer .= "<td class=tab_title>List</a></td><td class=tab_title><a href=$PHP_SELF?name=$name&order=name>Name</a></td>";
+    $print_buffer .= "<td class=tab_title>List</a></td><td class=tab_title><a href=$page_url&order=name>Name</a></td>";
     if ($ZoneDebug == TRUE) {
-        $print_buffer .= "<td class=tab_title><a href=$PHP_SELF?name=$name&order=loottable_id>Loottable</a></td>";
+        $print_buffer .= "<td class=tab_title><a href=$page_url&order=loottable_id>Loottable</a></td>";
     }
     $print_buffer .= "
-         <td class=tab_title><a href=$PHP_SELF?name=$name&order=class>Class</a></td>
-         <td class=tab_title><a href=$PHP_SELF?name=$name&order=race>Race</a></td>
-         <td class=tab_title><a href=$PHP_SELF?name=$name&order=level>Level</a></td>
+         <td class=tab_title><a href=$page_url&order=class>Class</a></td>
+         <td class=tab_title><a href=$page_url&order=race>Race</a></td>
+         <td class=tab_title><a href=$page_url&order=level>Level</a></td>
          ";
     while ($row = mysqli_fetch_array($result)) {
         $print_buffer .= "<tr>";
         if ($ZoneDebug == TRUE) {
             $print_buffer .= "<td>" . $row["id"] . "</td>";
         }
-        $print_buffer .= "<td align=center><input type=checkbox name=npc[] value=" . $row["id"] . (isChecked($row["id"]) ? " checked" : "") . " class=form></td>";
+        $print_buffer .= "<td align=center><input type=checkbox name=npc[] value=" . $row["id"] . (in_array((int)$row["id"], $selected_npcs, true) ? " checked" : "") . " class=form></td>";
         $print_buffer .= "<td><a href=?a=npc&id=" . $row["id"] . ">" . str_replace(array('_', '#'), ' ', $row["name"]) . "</a>";
         if ($ZoneDebug == TRUE) {
             $print_buffer .= "</td><td>" . $row["loottable_id"];

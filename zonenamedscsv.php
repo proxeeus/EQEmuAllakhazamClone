@@ -18,7 +18,7 @@ header("Content-disposition: attachment; filename=$name.csv");
 print $zone["long_name"];
 print "\nName,Race,Class,Level,Spawn points,Drops\n";
 
-$npcs = preg_split("/:/", $liste);
+$npcs = isset($_GET['liste']) && $_GET['liste'] !== '' ? array_map('intval', explode(":", $_GET['liste'])) : [];
 foreach ($npcs as $id) {
     $txt = "";
     $spawns = array();

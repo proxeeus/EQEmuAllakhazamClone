@@ -1,5 +1,9 @@
 <?php
 
+// PHP 8.1+ throws an exception on a failed connection or query. The pages check for the error
+// themselves. Set here because every page loads this file before it connects.
+mysqli_report(MYSQLI_REPORT_OFF);
+
 // tables
 $accounts_table             = "account";
 $character_table            = "character_data";
