@@ -31,7 +31,7 @@ Simply click on the item you'd like to buy / MQ from/to a Player Bot below to ha
 	<p>rebreather</p> 
     <a href="#toc">Back to top</a>
 
-    <h3 id="misc-jewelry">Misc. Jewelry</h3>
+    <h3 id="misc-jewelry">Misc. Jewelry (Note: requires an Enchanter PlayerBot) </h3> 
 	<p>velium fire wedding ring</p>
 	<p>black sapphire velium necklace</p>
 	<p>black sapphire electrum earring</p>
