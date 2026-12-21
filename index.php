@@ -39,6 +39,7 @@
     <link rel="stylesheet" type="text/css" href="./zam_files/global.css">
     <link rel="stylesheet" type="text/css" href="./zam_files/site.css" id="css">
     <link rel="stylesheet" type="text/css" href="includes/js/datatables/media/css/jquery.dataTables.min.css" id="css">
+    <link rel="stylesheet" type="text/css" href="includes/player_bots.css">
 
     <script src="includes/js/jquery-3.1.0.min.js"></script>
     <script src="./zam_files/jquery-migrate-1.2.1.min.js"></script>
@@ -186,27 +187,12 @@
                                             <tr>
                                                 <td class="menuh" nowrap="1">Player Bots...</td>
                                             </tr>
-                                            <tr>
-                                                <td  class="menu_item">
-                                                    <li><a href="?a=player_bots_overview">System overview
-                                                            </a>
-                                                    </li>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td  class="menu_item">
-                                                    <li><a href="?a=player_bots_usage">Usage
-                                                            </a>
-                                                    </li>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td  class="menu_item">
-                                                    <li><a href="?a=player_bots_trading">Trading
-                                                            </a>
-                                                    </li>
-                                                </td>
-                                            </tr>
+                                            <?php
+                                                require_once('pages/player_bots/functions.php');
+                                                foreach (pb_chapters() as $pb_route => $pb_chapter) {
+                                                    echo '<tr><td class="menu_item"><li>' . pb_page($pb_route, $pb_chapter[0]) . '</li></td></tr>';
+                                                }
+                                            ?>
                                             </tbody>
                                         </table>
                                     </div>
@@ -282,6 +268,7 @@
 
         <script src="includes/js/pjax.js"></script>
         <script src="includes/js/zam_tooltips.js"></script>
+        <script src="includes/js/player_bots.js"></script>
         <script src="includes/js/datatables/media/js/jquery.dataTables.min.js"></script>
         <script type="text/javascript">
             Nav.init()
