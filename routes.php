@@ -47,12 +47,9 @@ if ($route == "spells") {
     require_once('pages/npcs/advanced_npcs.php');
 } else if ($route == "global_search") {
     require_once('pages/global_search.php');
-} else if($route == "player_bots_overview") {
-    require_once('pages/player_bots/player_bots_overview.php');
-} else if($route == "player_bots_usage") {
-    require_once('pages/player_bots/player_bots_usage.php');
-} else if($route == "player_bots_trading") {
-    require_once('pages/player_bots/player_bots_trading.php');
+} else if (preg_match('/^player_bots_[a-z_]+$/', $route) && file_exists('pages/player_bots/' . $route . '.php')) {
+    require_once('pages/player_bots/functions.php');
+    require_once('pages/player_bots/' . $route . '.php');
 } else if ($route == "zone_era") {
     echo '<table class=\'display_table container_div\'><tr><td>';
     echo "<h2 class='section_header'>Zones</h2><br>";

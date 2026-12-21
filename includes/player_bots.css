@@ -1,0 +1,181 @@
+/* The PlayerBot guide (pages/player_bots). Same parchment look as the rest of the site. */
+
+.pb-guide {
+    max-width: 900px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.pb-guide h2.section_header {
+    margin: 26px 0 10px;
+    font-size: 15px;
+    padding: 4px 6px;
+}
+
+.pb-guide h3 {
+    margin: 18px 0 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.pb-guide p {
+    margin: 8px 0;
+}
+
+.pb-guide ul, .pb-guide ol {
+    margin: 6px 0 10px;
+}
+
+.pb-guide li {
+    margin: 4px 0;
+}
+
+.pb-lead {
+    font-size: 14px;
+}
+
+.pb-chapters {
+    padding: 6px 8px;
+    background: #d4c7ab;
+    line-height: 1.9;
+}
+
+.pb-chapters a, .pb-chapters b {
+    display: inline-block;
+    margin-right: 12px;
+}
+
+.pb-toc {
+    display: inline-block;
+    min-width: 280px;
+    margin: 6px 0;
+}
+
+.pb-guide .pb-toc h2.section_header {
+    margin: 0;
+    font-size: 13px;
+}
+
+.pb-toc ol {
+    margin: 6px 16px 8px 0;
+}
+
+.pb-toc li {
+    margin: 1px 0;
+}
+
+.pb-cmd {
+    font-family: 'Lucida Console', Monaco, 'Courier New', monospace;
+    font-size: 12px;
+    background: #efe6cf;
+    border: 1px solid #b1a67e;
+    padding: 1px 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-block;
+    line-height: 1.35;
+    margin: 1px 0;
+}
+
+/* The top bar is fixed: a jump to a heading must not end up under it. */
+.pb-guide [id] {
+    scroll-margin-top: 58px;
+}
+
+.pb-cmd:hover {
+    background: #fff8e2;
+}
+
+.pb-cmd.pb-copied {
+    background: #cfe3b4;
+    border-color: #6f8f45;
+}
+
+.pb-say {
+    font-family: 'Lucida Console', Monaco, 'Courier New', monospace;
+    font-size: 12px;
+    background: #2b2a26;
+    color: #e8e2cf;
+    padding: 8px 10px;
+    margin: 8px 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+.pb-guide table.pb-table {
+    width: 100%;
+    border: 1px solid;
+    border-color: #e5e5e5 #696969 #696969 #e5e5e5;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 12px;
+}
+
+.pb-table th {
+    background: #b1a67e;
+    font-weight: bold;
+    text-align: left;
+    padding: 4px 7px;
+    vertical-align: bottom;
+}
+
+.pb-table td {
+    border-top: 1px solid #b8ab85;
+    padding: 4px 7px;
+    vertical-align: top;
+}
+
+.pb-table tbody tr:nth-child(even) td {
+    background: #d9cdb1;
+}
+
+.pb-table td.pb-num, .pb-table th.pb-num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pb-table .pb-nowrap {
+    white-space: nowrap;
+}
+
+.pb-scroll {
+    overflow-x: auto;
+}
+
+.pb-note {
+    border: 1px solid #696969;
+    background: #e6dcc0;
+    padding: 7px 10px;
+    margin: 10px 0;
+}
+
+.pb-note b:first-child {
+    margin-right: 4px;
+}
+
+.pb-steps > li {
+    margin: 8px 0;
+}
+
+.pb-filter {
+    margin: 10px 0;
+}
+
+.pb-filter input {
+    width: 260px;
+}
+
+.pb-pager {
+    overflow: hidden;
+    border-top: 1px solid #696969;
+    margin: 28px 0 10px;
+    padding-top: 8px;
+}
+
+.pb-next {
+    float: right;
+}
+
+.pb-also {
+    color: #5a4f33;
+}

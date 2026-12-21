@@ -1,57 +1,49 @@
-<!DOCTYPE html>
-<html>
-<head>
-	<title>EQEmu Player Bots</title>
-	<meta charset="UTF-8">
-</head>
-<body>
-<h1>
-    EQEmu Player Bots Reference
-</h1>
+<?php
+$page_title = 'PlayerBot Guide';
 
-<h2>Introduction</h2>
+$pb_points = pb_rows("SELECT COUNT(DISTINCT s.`id`) AS `n`, COUNT(DISTINCT s.`zone`) AS `z` FROM `spawn2` s JOIN `spawnentry` e ON e.`spawngroupID` = s.`spawngroupID` WHERE e.`npcID` = " . (int) pb_rule('PlayerBots:PlayerBotId', 679));
+$pb_points = $pb_points ? $pb_points[0] : array('n' => 0, 'z' => 0);
 
-<i>I wish I could play EverQuest on my own box solo, while not feeling so alone all the time in those empty zones...</i> If you feel this describes your situation to a T, rejoice ! 
-The special Player Bots system developped in this EQEmu fork is doing just that: making most of the zones in Norrath come alive with "fake" players exploring, hunting,
-trading or just simply...dying - this is EQ, after all... <br><br>
+pb_begin($route, 'Norrath is full of adventurers here, even when you are the only one logged in. They hunt, trade, chat and die. You can recruit them, and with them play everything from a duo in Greater Faydark to a 72-man raid in the Temple of Veeshan.');
+?>
 
-<h2>The Player Bot System</h2>
-Player Bots are, at first, technically separate from the embedded EQEmu Bots. Behind the scenes, they're actually invisible NPCs with some customizations here and there, dynamically generated at spawn-time.
-These broadly include, but are not limited to: <br>
-<ul>
-    <li>Blue nameplate, like players.</li>
-    <li>They can leave corpses (non-lootable) upon death.</li>
-    <li>They'll roam most zones freely and engage other mobs, simulating players Exp'ing.</li>
-    <li>They can have guild tags for extra authenticity</li>
-    <li>They'll "buy" and "sell" all sorts of items that were in demand back in the day (Deathfist belts, bone chips, animal pelts etc)</li>
-    <li>Some classes (ie: enchanters) will be able to assist players with specific tasks like item enchantment (platinum bars etc)</li>
-    <li>They come pre-equipped (that's the whole point) with gear, but in order to not throw things out of balance completely, gear quality is SolRo Temple quest gear at <b>most</b>.</li>
-</ul>
+<?php pb_h('two', 'Two kinds of bots'); ?>
+<table class="pb-table">
+    <thead><tr><th></th><th>PlayerBots</th><th>Your bots</th></tr></thead>
+    <tbody>
+        <tr><td><b>What they are</b></td><td>Adventurers living in the world. They belong to nobody.</td><td>Companions that belong to your character.</td></tr>
+        <tr><td><b>Where from</b></td><td><?= number_format($pb_points['n']) ?> of them live in <?= (int) $pb_points['z'] ?> zones.</td><td>You recruit a PlayerBot with <?= pb_cmd('^invite') ?>.</td></tr>
+        <tr><td><b>What they do</b></td><td>Hunt, trade with you, talk.</td><td>Follow you, fight, heal, buff, pull and raid.</td></tr>
+        <tr><td><b>Level</b></td><td>Their own.</td><td>Always yours.</td></tr>
+        <tr><td><b>Orders</b></td><td>None.</td><td>Commands that start with ^, and plain words in chat.</td></tr>
+    </tbody>
+</table>
 
-The system is "fire and forget", and actually pretty low-maintenance: Player Bots live their lives just like a real player would.
+<?php pb_h('start', 'Five minutes to your first group'); ?>
+<ol class="pb-steps">
+    <li>Find a PlayerBot within <?= (int) pb_rule('PlayerBots:InviteLevelGap', 5) ?> levels of yours. They have blue names, like players.</li>
+    <li>Target it and type <?= pb_cmd('^invite') ?>. It is your bot now, with the gear it wears.</li>
+    <li>Do that a few times. A tank, a cleric, a slower and someone who can mez make a good start.</li>
+    <li>Type <?= pb_cmd('^party') ?>. Your group fills up with what it lacks.</li>
+    <li>Attack something. The bots join in, heal, and sit down to rest after.</li>
+</ol>
+<p>That is all you need for normal play. The details are in <?= pb_page('player_bots_usage', 'Getting started') ?>.</p>
 
-<h2>Rationale</h2>
-I developed this system due to various reasons:
-<br>
-<br>
-I play on my own box, solo, and seeing all those beautiful but systematically empty zones is a bit depressing. EQEmu bots, while completely awesome, 
-come with a major (in my opinion) drawback: they start-out completely naked. Gearing up one bot can be time-consuming. Equipping multiple bots to tackle on raid zones
- is pretty discouraging. I felt I needed another layer on top of the EQEmu bots, to bridge that gap.
-<br><br>
-I thought long about how I could deal with the two issues above, and came up with this idea of fake players roaming the world, equipped, and hunting mobs, 
-ready to join you, the player. Don't get me wrong, I'm not implying <b>I</b> had the idea, in fact, it's a pretty recurring topic over @ EQEmu.
-But since no one seemed to come up with a satisfying (to my taste!) solution, there weren't a ton of options left on the table besides...well. Doing it.
-<br><br>
-That system has been "live" in my EQEmu fork for a couple years now and is pretty rock-solid in what it originally set out to do. Zones are teeming with life, 
-content is getting consumed, and since Player Bots have a certain level of gear already, the EQEmu bot "viability" curve is pretty flattened -- 
-bots are useful as soon as you ^invite them.
-<br>
+<?php pb_h('chapters', 'The guide'); ?>
+<table class="pb-table">
+    <tbody>
+    <?php foreach (pb_chapters() as $r => $c) {
+        if ($r == $route) {
+            continue;
+        }
+        echo '<tr><td class="pb-nowrap"><b>' . pb_page($r, $c[0]) . '</b></td><td>' . $c[1] . '</td></tr>';
+    } ?>
+    </tbody>
+</table>
+<p>A grey box like <?= pb_cmd('^party') ?> is something to type in game. Click it to copy it. Numbers such as limits and prices are read from this server while you look at the page.</p>
 
-<h2>Drawbacks</h2>
-The main drawback of this system so far is, since Player Bots come pre-equipped, nothing prevents you from recruiting them and stripping them of all their gear for your personal gain. 
-I'm solo on my server so that's not an issue but yeah, in order to properly "finalize" this system, I'll have to develop some kind of alternative EQEmu bot inventory (kinda like a "vault"), 
-where all the Bot equipment would go when a player trades with them, instead of being returned to the player.
-
-
-</body>
-</html>
+<?php pb_h('why', 'Why this exists'); ?>
+<p>Playing EverQuest alone on your own server means walking through beautiful, empty zones. The usual EQEmu bots help, but they start naked, and dressing one takes a long time. Dressing a raid is hopeless. PlayerBots answer both: the zones are alive, and whoever you recruit arrives with equipment that fits their level.</p>
+<p>That equipment stays with the bot. You can improve it, but you cannot strip a recruit and sell its things: see <?= pb_page('player_bots_gear', 'Gear and the vault') ?>.</p>
+<?php
+$print_buffer .= pb_end($route);
