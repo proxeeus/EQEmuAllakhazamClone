@@ -166,7 +166,7 @@ $pb_classes = array(
             'Summons your corpse with {Summon Corpse:39}, and resurrects with {Convergence:53}.',
         ),
         'use'   => array(
-            'Low health is normal for it.',
+            'Low health is normal for it. It drops its Lich under 45% health and puts it back up only over 80%.',
             'From 56 on, order its mana spell: target it and type ' . pb_cmd('^lich') . '.',
         ),
     ),

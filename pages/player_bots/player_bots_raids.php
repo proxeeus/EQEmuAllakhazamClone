@@ -152,18 +152,22 @@ pb_begin($route, 'You and up to 71 bots make a full raid of twelve groups. They 
 <ul>
     <li><b>Target the boss while they rest.</b> If the bots know which resist it needs, they buff that one only. If it casts nothing, they save the mana.</li>
     <li>Healers in a raid keep buffing down to 90% mana only. Their mana belongs to the next fight.</li>
+    <li>Between fights a raid casts no buff that lasts under 20 minutes: no damage shields, no Regrowth, no Chloroplast. They would run out while you wait, and the raid would never stop buffing.</li>
+    <li>Nobody buffs pets in a raid, unless a pet is holding an add.</li>
+    <li>Nobody casts infravision or ultravision on a bot. Seeing in the dark only matters to you.</li>
 </ul>
 <p><?= pb_cmd('^ready') ?> gives one line. In a raid the bots also say it by themselves, once a minute while they rest and once when they are done:</p>
-<div class="pb-say">Resting: WAIT -- healers 9/12 at 95%+ mana (average 91%, lowest Aldric 74%), about 3 min seated; tank Borgut 100%; 2 fallen.
+<div class="pb-say">Resting: WAIT -- healers 9/12 at 95%+ mana (average 91%, lowest Aldric 74%), about 3 min at this rate; tank Borgut 100%; 2 fallen.
 Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.</div>
 <p>If the main tank's discipline is still used up, the line says for how long. The raid does not wait for that, but on a boss you should: it halves the melee damage for three minutes, and can be used again after 15 minutes at level 55, 10 at level 60.</p>
 <p>It says GO when all of this is true:</p>
 <ul>
     <li>every healer has 95% mana, and the main tank 95% health</li>
     <li>nobody is waiting to be resurrected</li>
-    <li>the last buff went out more than 15 seconds ago</li>
     <li>no more than a quarter of the other casters are under 40% mana</li>
 </ul>
+<p>Buffs still going out are named in the line, but GO does not wait for them.</p>
+<p>The time comes from how fast the healers' mana is really climbing. While they spend it on buffs as fast as it comes back, the line says so instead of giving a time.</p>
 
 <?php pb_h('pull', 'The pull'); ?>
 <p>All of <?= pb_page('player_bots_pulling', 'Camps and pulling') ?> applies to raids. What is special about them:</p>
@@ -249,7 +253,7 @@ echo $pb_known ? (int) $pb_known[0]['n'] : 0;
     <li><b>Experience</b> is shared by everyone in the raid, bots included, after a cut of <?= (int) round(100 * (float) pb_rule('Character:RaidExpMultiplier', 0.2)) ?>%. In a big raid that leaves you very little. Raid for the loot.</li>
     <li><b>If you die,</b> the bots finish the fight and hold camp for 10 minutes. One that can resurrect you walks to your corpse and offers it, up to three times. If you released, run back and they pick up where they were. What they kill meanwhile leaves its corpse for you: a boss's lies there for 25 minutes.</li>
     <li>You need one of them at your bind point, a wizard for a port perhaps? <?= pb_cmd('^recall Name') ?>, then <?= pb_cmd('^spawn Name') ?>. <?= pb_cmd('^recall') ?> alone calls all of them.</li>
-    <li><b>Your corpse is far away?</b> A necromancer (39+) or shadow knight (51+) summons it to you, then it is resurrected.</li>
+    <li><b>Your corpse is far away?</b> Once you stand still, a necromancer (39+) or shadow knight (51+) summons it to you, then it is resurrected.</li>
     <li><b>After a wipe,</b> go back, <?= pb_cmd('^createraid') ?> to bring back the missing bots, and set the camp further from the trouble. Look at who died first. The tank: more clerics. The casters: more distance or resists. Everybody at once: the boss's area spell, or adds.</li>
 </ul>
 <div class="pb-note"><b>Evacuations may leave the zone.</b> Only from level 57 on do <?= pb_spell_by_name('Succor') ?> and <?= pb_spell_by_name('Evacuate') ?> stay in it. The lower ones carry your group to another zone.</div>
@@ -271,7 +275,7 @@ echo $pb_known ? (int) $pb_known[0]['n'] : 0;
 ^setcamp
    ... target the boss, let them buff and rest ...
 ^ready
-   WAIT -- healers 3/6 at 95%+ mana ... about 2 min seated
+   WAIT -- healers 3/6 at 95%+ mana ... about 2 min at this rate
 ^ready
    GO -- healers 6/6 at 95%+ mana ...
 ^pull

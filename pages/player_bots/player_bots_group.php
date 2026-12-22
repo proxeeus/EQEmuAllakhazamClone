@@ -81,7 +81,7 @@ pb_begin($route, 'What a group of bots does by itself, so that you know what to 
 </ul>
 
 <?php pb_h('buffs', 'Buffs'); ?>
-<p>Between fights the bots buff the group and renew what runs out. They choose: haste for melee, mana for casters, damage shields for tanks only, and a run speed only when no camp is set.</p>
+<p>Between fights the bots buff the group and renew what runs out. They choose: haste for melee, mana for casters, damage shields for tanks only (and none over a stronger shield another bot already cast), and a run speed only when no camp is set. A pet gets buffs only from its owner, and only in a group; in a raid nobody buffs pets, unless a pet is holding an add.</p>
 <ul>
     <li>Healers buff only above 60% mana, other casters above 40%. The rest of the buffs come after they have rested.</li>
     <li>Bots need no reagents, food or water.</li>
@@ -106,7 +106,7 @@ pb_begin($route, 'What a group of bots does by itself, so that you know what to 
     <li>Or run back. As soon as you are in the zone they are yours again.</li>
     <li>Too far? <?= pb_cmd('^recall') ?> calls them off. A moment later you can <?= pb_cmd('^spawn') ?> them where you are.</li>
 </ol>
-<p>If your corpse lies far from you, a necromancer of 39 or a shadow knight of 51 summons it before it is resurrected.</p>
+<p>If your corpse lies far from you, a necromancer of 39 or a shadow knight of 51 summons it before it is resurrected. They wait until you stand still for a few seconds, so the corpse is not chased around after you.</p>
 
 <?php pb_h('xp', 'Experience'); ?>
 <p>Bots take their share like players, although they earn no experience themselves: their level is simply yours. For the same mob you get, compared with killing it alone:</p>

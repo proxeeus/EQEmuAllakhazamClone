@@ -108,6 +108,7 @@ pb_begin($route, 'You decide where the camp is and what is pulled. The bots do t
     <li>Watch them walk home. When one stands apart, target it and type <?= pb_cmd('^fdpull') ?> again. The same monk gets up and goes for that one.</li>
     <li><?= pb_cmd('^fdpull cancel') ?> calls it off.</li>
 </ol>
+<p>The pull is over once the main tank is on the mob, or as soon as you <?= pb_cmd('^attack') ?> it. The monk keeps its hate, the tank takes it from there, and the raid joins as usual.</p>
 <p>On its own the monk does one thing only: under 35% health, it feigns. Without a name, the order goes to a free monk above 35% health. The one lying down on your pull comes first, then those of your group.</p>
 
 <?php pb_h('orders', 'All pulling orders'); ?>

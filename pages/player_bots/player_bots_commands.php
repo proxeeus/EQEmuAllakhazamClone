@@ -60,6 +60,7 @@ $pb_commands = array(
     'Spells on request' => array(
         'cure'           => array('^cure poison|^cure disease|^cure blindness', 'Cure your target, or you.'),
         'resurrect'      => array('^resurrect', 'Resurrect the corpse you target. Cleric 29, paladin 49.'),
+        'summoncorpse'   => array('^summoncorpse', 'A necromancer (39+) or shadow knight (51+) brings your corpse to you, even one already resurrected. Target another player for theirs. A summoner in the middle of a buff stops it. It also happens by itself, once you stand still.'),
         'escape'         => array('^escape', 'Take the group to the safe spot of the zone. Druid or wizard 57.'),
         'circle'         => array('^circle dreadlands', 'Druid port with the group. Wants the short zone name.'),
         'portal'         => array('^portal dreadlands|^portal dreadlands single', 'Wizard port with the group, or only you.'),
@@ -193,7 +194,6 @@ pb_begin($route, 'Type them in the chat line, in lower case. Where no bot is nam
         <tr><td>^aggressive, ^defensive</td><td>Always unavailable.</td><td><?= pb_cmd('^rdefensive') ?> for warriors</td></tr>
         <tr><td>^follow</td><td>Bots go back to following the leader at once.</td><td><?= pb_cmd('^guard') ?> or <?= pb_cmd('^setcamp') ?></td></tr>
         <tr><td>^food, ^drink</td><td>The bot casts, you get nothing.</td><td></td></tr>
-        <tr><td>^summoncorpse</td><td>Most likely does not find your corpse.</td><td>It happens by itself with a necromancer of 39 or shadow knight of 51 in your group.</td></tr>
         <tr><td>^botoutofcombat</td><td>No effect.</td><td></td></tr>
         <tr><td>^track, ^inventorywindow, ^spellinfo, ^viewcombos</td><td>They open a window that the 2001 client does not have.</td><td><?= pb_cmd('^inventorylist') ?>, <?= pb_cmd('^spellshow') ?></td></tr>
         <tr><td>^bothaircolor, ^bothairstyle, ^botbeardcolor, ^botbeardstyle, ^boteyes, ^bottogglehelm, ^bottitle, ^botsuffix, ^botinspectmessage</td><td>Saved, but the 2001 client does not show them.</td><td><?= pb_cmd('^botface 3') ?>, <?= pb_cmd('^botsurname Ironfist') ?></td></tr>
