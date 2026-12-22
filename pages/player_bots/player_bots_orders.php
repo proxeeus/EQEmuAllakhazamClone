@@ -86,7 +86,7 @@ pb_begin($route, 'Most of the time bots need no orders. When you want something,
 <table class="pb-table">
     <thead><tr><th>Order</th><th>What it does</th><th>Undo</th></tr></thead>
     <tbody>
-        <tr><td><?= pb_cmd('^attack') ?></td><td>Attack your target: the main tank goes at once, the others when it has its lead (3 seconds in a group, 8 in a raid).</td><td></td></tr>
+        <tr><td><?= pb_cmd('^attack') ?></td><td>Attack your target: the main tank goes at once, the others when it has its lead (3 seconds in a group, 8 in a raid). A mob a monk is still pulling becomes the fight at once.</td><td></td></tr>
         <tr><td><?= pb_cmd('^attack now') ?></td><td>Everybody at once. For something that dies in seconds, or when you tank and want them in.</td><td></td></tr>
         <tr><td><?= pb_cmd('^hold spawned') ?></td><td>They do not attack anything, not even to defend you.</td><td><?= pb_cmd('^hold clear spawned') ?></td></tr>
         <tr><td><?= pb_cmd('^guard') ?></td><td>The bot stays on its spot, defends you from there and returns to it.</td><td><?= pb_cmd('^guard clear') ?></td></tr>
