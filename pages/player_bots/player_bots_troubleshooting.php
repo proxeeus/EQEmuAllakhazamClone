@@ -16,7 +16,7 @@ $pb_faq = array(
         array('My healer hardly heals', 'Check ' . pb_cmd('^botstance current') . '. In 6 or 8 it casts next to nothing, in 5 and 7 less. Go back to ' . pb_cmd('^botstance 2') . '.'),
         array('My enchanter does not mez an add', 'Mez works up to level 55 (up to 61 with Rapture), and some monsters are immune. Give the add to a second tank.'),
         array('Nobody cures me', 'Bots cure poison and disease between fights only. In a fight, or for blindness: ' . pb_cmd('^cure poison') . '.'),
-        array('A boss resists everything', 'It may resist all spells from outside its melee reach. ' . pb_cmd('^casterrange 40 ownerraid') . '. See ' . pb_page('player_bots_raid_targets', 'Raid targets') . '.'),
+        array('A boss resists everything', 'It may resist all spells from outside its melee reach. The bots move in by themselves; stand closer if you cast yourself. See ' . pb_page('player_bots_raid_targets', 'Raid targets') . '.'),
         array('&ldquo;No bots are capable of performing this action&rdquo;', 'You have a monster targeted: clear it. Or the bot\'s level is too low, it is in another group, or the spell does not work indoors.'),
         array('A bot casts a spell I do not want', 'Forbid it: ' . pb_page('player_bots_classes', 'Choosing the spells a bot uses', 'settings') . '.'),
         array('My necromancer or shaman is always hurt', 'They trade health for mana on purpose.'),
