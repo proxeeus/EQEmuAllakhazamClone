@@ -126,7 +126,7 @@ function pb_target_advice($npc, $casts, $resists, $ae_types)
         $out[] = '<b>Cannot be slowed.</b> It hits at full speed all fight: more clerics, not more slowers.';
     }
     if ($has(26)) {
-        $out[] = '<b>Resists every spell cast from outside its melee reach.</b> Bring the casters in: ' . pb_cmd('^casterrange 40 ownerraid') . '.';
+        $out[] = '<b>Resists every spell cast from outside its melee reach.</b> The casters move in by themselves; the clerics stay back with the tank in reach.';
     }
     if ($has(27)) {
         $out[] = '<b>Sees through feign death.</b> Monks cannot split it, they bring what comes.';
@@ -225,7 +225,9 @@ echo implode(' | ', $pb_jump);
         if (isset($pb_learned[$id])) {
             $l = $pb_learned[$id];
             $advice[] = ($l['learned'] ? 'Learned here by the bots: ' : 'Set by hand on this server: ')
-                . ($l['caster_min_range'] > 0 ? 'casters stay ' . (int) $l['caster_min_range'] . ' back' : 'no distance to keep')
+                . ($l['caster_min_range'] <= 0 ? 'no distance to keep'
+                    : ($l['learned'] && $l['caster_min_range'] > 66 ? 'its area spell reaches everyone, nobody backs off'
+                    : 'casters stay ' . (int) $l['caster_min_range'] . ' back'))
                 . ($l['avoid_front'] ? ', out of its front' : '')
                 . ($l['assist_hp'] ? ', damage waits for ' . (int) $l['assist_hp'] . '%' : '') . '.';
         } ?>

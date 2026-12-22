@@ -195,7 +195,7 @@ Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.
         <tr><td class="pb-nowrap"><b>Half the raid is down</b></td><td>With the tank dead or under 15% as well, a druid or wizard in your group evacuates it.</td></tr>
     </tbody>
 </table>
-<div class="pb-note"><b>Dragons that resist from afar.</b> Many dragons resist every spell cast from outside their melee reach, and most bots like to stand far away. Before such a fight, bring the casters closer: <?= pb_cmd('^casterrange 40 ownerraid') ?>. The <?= pb_page('player_bots_raid_targets', 'raid targets') ?> page says which bosses do this. Afterwards <?= pb_cmd('^casterrange 300 ownerraid') ?> sends them back out.</div>
+<div class="pb-note"><b>Dragons that resist from afar.</b> Many dragons resist every spell cast from outside their melee reach, so against these the bots move in by themselves and hold their spells until they are close enough. Only the clerics stay back: they cast on the tank, not on the dragon. You have nothing to set. The <?= pb_page('player_bots_raid_targets', 'raid targets') ?> page says which bosses do this.</div>
 <p>Two orders for special moments:</p>
 <ul>
     <li><?= pb_cmd('^rdefensive') ?> with a warrior bot targeted (level 55 or higher) makes it use Defensive Discipline now, for example to have it up before the boss arrives.</li>
@@ -216,8 +216,10 @@ Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.
 </table>
 <ul>
     <li>The pace is what the clerics can keep up: a complete heal takes 10 seconds and 2.5 more before the cleric can cast again. When one runs dry, the others spread out. Heals come further apart when the tank is barely scratched.</li>
-    <li>The clerics of the chain stand up to 70 from the mob, the raid's other healers up to 60. On a boss with an area attack they back out to that distance. A <?= pb_cmd('^casterrange') ?> you set yourself comes first.</li>
+    <li>The clerics of the chain stand up to 70 from the mob, the raid's other healers up to 60. On a boss with an area attack they can get clear of, they back out to that distance. A <?= pb_cmd('^casterrange') ?> you set yourself comes first.</li>
     <li>A cleric that is stunned, late or out of mana is skipped, so the chain does not stall. The times above are the plan, not a promise: when the clerics run dry, the heals thin out.</li>
+    <li>When an area spell has hurt three or more of a cleric's own group, that cleric casts a group heal such as Word of Restoration. Chain clerics do it too, but only while the tank is over 60%, at least two others have the mana for a complete heal, and at most one in three at a time.</li>
+    <li>When fewer than half of the chain clerics have the mana for a complete heal, you are told: &ldquo;Only 1 of 6 chain clerics have mana for a Complete Heal.&rdquo; Rest before you pull.</li>
     <li>All other healers look at the whole raid and heal who is worst off, tanks first. They catch the main tank only under 35%.</li>
     <li><?= pb_cmd('^tactics chain 3') ?> fixes the spacing (1 to 10 seconds), <?= pb_cmd('^tactics chain auto') ?> gives it back.</li>
     <li><b>You are a cleric of 39 or higher?</b> Then you have a turn in the chain. &ldquo;Your CH: ...&rdquo; tells you when. You have 4 seconds before the next cleric goes instead.</li>
@@ -227,7 +229,7 @@ Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.
 <?php pb_h('learn', 'What the bots learn about a boss'); ?>
 <p>When a mob casts at your raid, the bots note what it did: how far its area spells reach, whether it breathes in front of it, and which resist it takes. They act on it at once, save it when the fight is over, and announce it the next time: &ldquo;Learned: Silverwing, casters and healers 35 back.&rdquo; From then on, for that mob:</p>
 <ul>
-    <li>casters stand that far back, as far as their own casting distance allows, and healers at least 50</li>
+    <li>casters stand that far back, and healers at least 50. An area spell that reaches further than they can cast from is not worth running from: they stay and heal through it</li>
     <li>nobody but the tank stands in front of it, if it has a breath</li>
     <li>the resist is kept up between fights</li>
 </ul>
