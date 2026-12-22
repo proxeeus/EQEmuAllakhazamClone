@@ -93,7 +93,7 @@ pb_begin($route, 'Most of the time bots need no orders. When you want something,
         <tr><td><?= pb_cmd('^botsummon spawned') ?></td><td>All of them appear next to you and forget whom they were fighting.</td><td></td></tr>
         <tr><td><?= pb_cmd('^suspend') ?></td><td>The bot does nothing at all.</td><td><?= pb_cmd('^release') ?></td></tr>
         <tr><td><?= pb_cmd('^botstance 1') ?></td><td>Passive: it neither fights nor heals. See <?= pb_page('player_bots_classes', 'stances', 'stances') ?>.</td><td><?= pb_cmd('^botstance 2') ?></td></tr>
-        <tr><td><?= pb_cmd('^casterrange 60 spawned') ?></td><td>How far from the mob casters stand, from 0 to 300. 0 is a distance fit for each class, between 34 and 54.</td><td></td></tr>
+        <tr><td><?= pb_cmd('^casterrange 60 spawned') ?></td><td>How far from the mob casters stand, from 0 to 300. 0 is a distance fit for each class, between 34 and 54, and 60 to 70 for a raid&rsquo;s healers.</td><td></td></tr>
     </tbody>
 </table>
 

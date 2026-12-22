@@ -150,8 +150,8 @@ pb_begin($route, 'You and up to 71 bots make a full raid of twelve groups. They 
 <?php pb_h('ready', 'Buffs, mana and the go signal'); ?>
 <p>Between fights the bots buff, their own group first, then the tanks, then the raid. Then they sit and meditate. You can help them do it well:</p>
 <ul>
-    <li><b>Target the boss while they rest.</b> If the bots know which resist it needs, they buff that one only. If it casts nothing, they save the mana.</li>
-    <li>Healers in a raid keep buffing down to 90% mana only. Their mana belongs to the next fight.</li>
+    <li><b>Target the boss while they rest.</b> If the bots know which resist it needs, they buff that one only. If it casts nothing, they save the mana. With no target, the raid's healers cast no resists at all and leave the zone's usual ones to the other classes.</li>
+    <li>Healers in a raid save their mana for the next fight. Tanks and players get their buffs first, any time the healer is over 60% mana. Melee come next, until the healer is down to 80%, once per rest. After that it only fills up. Casters and other healers get a healer's buff only if it leaves 95%, the mark for GO.</li>
     <li>Between fights a raid casts no buff that lasts under 20 minutes: no damage shields, no Regrowth, no Chloroplast. They would run out while you wait, and the raid would never stop buffing.</li>
     <li>Nobody buffs pets in a raid, unless a pet is holding an add.</li>
     <li>Nobody casts infravision or ultravision on a bot. Seeing in the dark only matters to you.</li>
@@ -183,10 +183,11 @@ Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.
 <table class="pb-table">
     <thead><tr><th>When</th><th>What the bots do</th></tr></thead>
     <tbody>
-        <tr><td class="pb-nowrap"><b>The boss arrives</b></td><td>The main tank takes it, puts up its discipline (Evasive from level 52, Defensive from 55, both three minutes) and turns the boss's back to the camp. The heal chain starts and is announced.</td></tr>
+        <tr><td class="pb-nowrap"><b>The boss arrives</b></td><td>The main tank takes it, puts up its discipline (Evasive from level 52, Defensive from 55, both three minutes) and turns the boss's back to the camp. The heal chain is announced and starts while a bot tank is still running at the boss, so that the first heal lands with the first hits.</td></tr>
         <tr><td class="pb-nowrap"><b>The first 8 seconds</b></td><td>Damage waits until the tank has held it for 8 seconds, or it is at 95%, or 16 seconds have passed. If it is hitting a player, everybody helps at once. <?= pb_cmd('^attack') ?> works the same way. <?= pb_cmd('^attack now') ?> sends everybody at once, and usually costs you the first few of them.</td></tr>
         <tr><td class="pb-nowrap"><b>Through the fight</b></td><td>A bot that reaches 80% of the tank's hate stops, and goes on when it is back under 70%. One slow, and one of each debuff, is cast at a time. A debuff resisted twice is left alone for 30 seconds.</td></tr>
         <tr><td class="pb-nowrap"><b>Adds</b></td><td>Mezzed, or held by an off-tank. The others stay on the boss. If there are more than the raid can hold, somebody calls &ldquo;Too many!&rdquo;.</td></tr>
+        <tr><td class="pb-nowrap"><b>A pet dies</b></td><td>Its owner summons a new one, except on a boss with an area rampage. That would only kill the next one too, so the owner nukes and summons again after the fight.</td></tr>
         <tr><td class="pb-nowrap"><b>Someone soft is hit</b></td><td>The tank taunts it off. A monk or necromancer under pressure feigns death, and so does a shadow knight that holds nothing.</td></tr>
         <tr><td class="pb-nowrap"><b>The tank under 40%</b></td><td>On anything that is no boss, a bot warrior uses the same discipline now.</td></tr>
         <tr><td class="pb-nowrap"><b>The tank under 25%</b></td><td>The next complete heal starts now instead of at its turn.</td></tr>
@@ -202,19 +203,20 @@ Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.
 </ul>
 
 <?php pb_h('chain', 'The complete heal chain'); ?>
-<p>Nothing to set up. In a raid with a main tank and two clerics of level 39 or higher, the clerics cast Complete Healing on the main tank one after another. The first cast starts with the fight.</p>
+<p>Nothing to set up. In a raid with a main tank and two clerics of level 39 or higher, the clerics cast Complete Healing on the main tank one after another. On a boss you order with <?= pb_cmd('^attack') ?> the first cast starts while a bot tank is still running in, otherwise with the fight.</p>
 <table class="pb-table" style="width:auto">
     <thead><tr><th class="pb-num">Clerics 39+</th><th class="pb-num">In the chain</th><th class="pb-num">Free for the groups</th><th class="pb-num">A heal starts every</th></tr></thead>
     <tbody>
     <?php foreach (array(2, 3, 4, 5, 6, 7, 8) as $c) {
         $in = min(6, $c - intdiv($c, 4));
         echo '<tr><td class="pb-num">' . $c . ($c == 8 ? '+' : '') . '</td><td class="pb-num">' . $in . '</td><td class="pb-num">' . ($c - $in) . ($c == 8 ? '+' : '')
-            . '</td><td class="pb-num">' . rtrim(rtrim(number_format(max(2, min(6, 12 / $in)), 1), '0'), '.') . ' s</td></tr>';
+            . '</td><td class="pb-num">' . rtrim(rtrim(number_format(max(2, 13 / $in), 1), '0'), '.') . ' s</td></tr>';
     } ?>
     </tbody>
 </table>
 <ul>
-    <li>The pace follows the tank. Heals come closer together when the tank would be dead within ten seconds, never closer than 2 seconds, and further apart when it is barely scratched.</li>
+    <li>The pace is what the clerics can keep up: a complete heal takes 10 seconds and 2.5 more before the cleric can cast again. When one runs dry, the others spread out. Heals come further apart when the tank is barely scratched.</li>
+    <li>The clerics of the chain stand up to 70 from the mob, the raid's other healers up to 60. On a boss with an area attack they back out to that distance. A <?= pb_cmd('^casterrange') ?> you set yourself comes first.</li>
     <li>A cleric that is stunned, late or out of mana is skipped, so the chain does not stall. The times above are the plan, not a promise: when the clerics run dry, the heals thin out.</li>
     <li>All other healers look at the whole raid and heal who is worst off, tanks first. They catch the main tank only under 35%.</li>
     <li><?= pb_cmd('^tactics chain 3') ?> fixes the spacing (1 to 10 seconds), <?= pb_cmd('^tactics chain auto') ?> gives it back.</li>
@@ -225,7 +227,7 @@ Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.
 <?php pb_h('learn', 'What the bots learn about a boss'); ?>
 <p>When a mob casts at your raid, the bots note what it did: how far its area spells reach, whether it breathes in front of it, and which resist it takes. They act on it at once, save it when the fight is over, and announce it the next time: &ldquo;Learned: Silverwing, casters and healers 35 back.&rdquo; From then on, for that mob:</p>
 <ul>
-    <li>casters and healers stand that far back, as far as their own casting distance allows</li>
+    <li>casters stand that far back, as far as their own casting distance allows, and healers at least 50</li>
     <li>nobody but the tank stands in front of it, if it has a breath</li>
     <li>the resist is kept up between fights</li>
 </ul>
