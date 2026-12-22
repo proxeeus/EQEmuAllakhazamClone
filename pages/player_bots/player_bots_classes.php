@@ -126,8 +126,9 @@ $pb_classes = array(
         'does'  => array(
             'Mezzes adds before anything else: {Mesmerize:4}, {Entrance:34}, {Dazzle:49}, {Rapture:59}.',
             'Slows when no shaman does: {Tepid Deeds:24}, {Shiftless Deeds:44}, {Forlorn Deeds:57}.',
-            'Lowers magic resistance with the {Tashan:4} line.',
-            'Haste for melee, {Clarity:29} and {Clarity II:54} for casters, runes when it has mana to spare.',
+            'Lowers magic resistance with the {Tashan:4} line. In a raid it waits until a tank holds the monster.',
+            'Between fights, {Clarity:29} and {Clarity II:54} for everyone with mana, healers first. Then haste for melee, and runes when it has mana to spare.',
+            'In a raid it keeps 40% of its mana for Clarity: under that, no nukes and no weakening spells like {Cripple:53}. Mez, slows and {Tashanian:57} still go out.',
         ),
         'use'   => array(
             'Keep it alive: healers look after it from 80%.',
@@ -139,7 +140,7 @@ $pb_classes = array(
         'role'  => 'Burst damage, ports and evacuation.',
         'does'  => array(
             'Nukes, and stops before it takes the monster off the tank. Uses {Concussion:39} to stay below.',
-            'Stuns casters.',
+            'Stuns casters. In a raid it never uses a stun such as {Markar\'s Discord:56} just for damage.',
             'Evacuates a losing group from 29. Only {Evacuate:57} stays in the zone.',
         ),
         'use'   => array(

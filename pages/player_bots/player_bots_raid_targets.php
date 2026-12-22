@@ -190,7 +190,7 @@ pb_begin($route, "Every sheet below is read from this server's own data: level, 
 <?php pb_h('how', 'How to read a sheet'); ?>
 <ul>
     <li><b>Hits</b> is the damage of one melee swing. The tank takes several per round, and your complete heal chain has to outrun them.</li>
-    <li><b>Prepare</b> is the resist to have up. Target the boss before the fight: your healers then buff the resist its record names, or none if it casts nothing. See <?= pb_page('player_bots_raids', 'what the bots learn', 'learn') ?>.</li>
+    <li><b>Prepare</b> is the resist to have up. Target the boss before the fight: the bots then buff the resist its area spells need, or none if nothing it casts can be resisted. See <?= pb_page('player_bots_raids', 'what the bots learn', 'learn') ?>.</li>
     <li><b>Area spells</b> are given with their resist and their radius. A radius of 200 or more covers the whole raid wherever it stands, so the answer is resists and group healing, not distance.</li>
     <li>Bots do not know fight scripts such as banishes, waves or doors. Read the NPC page and the notes first.</li>
 </ul>

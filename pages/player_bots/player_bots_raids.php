@@ -85,7 +85,7 @@ pb_begin($route, 'You and up to 71 bots make a full raid of twelve groups. They 
         'Druid'         => 'Group healing outside the chain, evacuation, resists.',
         'Shaman'        => 'Slows, resists, healing.',
         'Enchanter'     => 'Mez, slows, mana for the healers.',
-        'Bard'          => 'Songs for its own group. It does not mez.',
+        'Bard'          => 'Mana songs for the heal chain, whose clerics are put in its group. It does not mez.',
         'Monk'          => 'Pulls and splits. Bring two.',
         'Rogue'         => 'Melee damage from behind.',
         'Ranger'        => 'Damage, snare, the puller when no monk is there.',
@@ -132,10 +132,10 @@ pb_begin($route, 'You and up to 71 bots make a full raid of twelve groups. They 
 <p>The 2001 client has no raid window. <?= pb_cmd('^raidshow') ?> prints the raid in chat instead: every group, its leader (marked *), and each member's level, class, health and mana.</p>
 
 <?php pb_h('groups', 'Groups, and your place in them'); ?>
-<p>The bots are spread by role: healers first, one per group before any group gets two, then tanks with the best one in group 1, then enchanters and bards, melee, and casters. That matters, because healers and buffers look after their own group before the rest of the raid, and group spells and songs reach only their own group.</p>
+<p>The bots are spread by role: healers first, one per group before any group gets two, then tanks with the best one in group 1, then enchanters and bards, melee, and casters. The clerics of the heal chain are the exception: when there are healers enough for the other groups, they go into the bards' groups, the last ones of the raid, where the mana songs reach them. That matters, because healers and buffers look after their own group before the rest of the raid, and group spells and songs reach only their own group.</p>
 <ul>
     <li><b>You</b> are placed with a bard, else with a shaman, else with a healer. <?= pb_cmd('^raidgroup 3') ?> moves you to group 3. If it is full, one bot that is not a healer or bard makes room.</li>
-    <li><?= pb_cmd('^tactics layout') ?> lays out the raid again, for example after some bots joined or left.</li>
+    <li><?= pb_cmd('^tactics layout') ?> lays out the raid again, for example after some bots joined or left. A raid that already exists keeps its groups until you do this.</li>
 </ul>
 
 <?php pb_h('tank', 'Main tank and off-tanks'); ?>
@@ -150,24 +150,27 @@ pb_begin($route, 'You and up to 71 bots make a full raid of twelve groups. They 
 <?php pb_h('ready', 'Buffs, mana and the go signal'); ?>
 <p>Between fights the bots buff, their own group first, then the tanks, then the raid. Then they sit and meditate. You can help them do it well:</p>
 <ul>
-    <li><b>Target the boss while they rest.</b> If the bots know which resist it needs, they buff that one only. If it casts nothing, they save the mana. With no target, the raid's healers cast no resists at all and leave the zone's usual ones to the other classes.</li>
+    <li><b>Target the boss while they rest.</b> The bots look at its spells, even if they never fought it, and buff the resist its area spells need. If it casts nothing, or nothing that can be resisted, they save the mana. Keep it targeted: with no target they do not know what is next, and a raid then casts no resists at all.</li>
+    <li><b>Enchanters give out Clarity first,</b> before any other buff: healers, then casters, then everyone else with mana. Necromancers get none from 34 on, their Lich line gives more.</li>
+    <li>Buffs start only once you have stood still for 3 seconds, or for half the cast time if that is longer: 6 to 7 seconds for a shaman's Focus of Spirit. A raid on the move does not buff. With a camp set they do not wait for you.</li>
     <li>Healers in a raid save their mana for the next fight. Tanks and players get their buffs first, any time the healer is over 60% mana. Melee come next, until the healer is down to 80%, once per rest. After that it only fills up. Casters and other healers get a healer's buff only if it leaves 95%, the mark for GO.</li>
     <li>Between fights a raid casts no buff that lasts under 20 minutes: no damage shields, no Regrowth, no Chloroplast. They would run out while you wait, and the raid would never stop buffing.</li>
     <li>Nobody buffs pets in a raid, unless a pet is holding an add.</li>
     <li>Nobody casts infravision or ultravision on a bot. Seeing in the dark only matters to you.</li>
 </ul>
 <p><?= pb_cmd('^ready') ?> gives one line. In a raid the bots also say it by themselves, once a minute while they rest and once when they are done:</p>
-<div class="pb-say">Resting: WAIT -- healers 9/12 at 95%+ mana (average 91%, lowest Aldric 74%), about 3 min at this rate; tank Borgut 100%; 2 fallen.
-Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.</div>
+<div class="pb-say">Resting: WAIT -- healers 9/12 at 95%+ mana (average 91%, lowest Aldric 74%), waiting for 1 of 6 chain clerics, about 3 min at this rate; tank Borgut 100%; 2 fallen.
+Ready to pull: GO -- healers 10/12 at 95%+ mana (average 97%, lowest Sorrel 84%); tank Borgut 100%.</div>
 <p>If the main tank's discipline is still used up, the line says for how long. The raid does not wait for that, but on a boss you should: it halves the melee damage for three minutes, and can be used again after 15 minutes at level 55, 10 at level 60.</p>
 <p>It says GO when all of this is true:</p>
 <ul>
-    <li>every healer has 95% mana, and the main tank 95% health</li>
+    <li>every cleric of the heal chain has 95% mana, and all healers together average 90%. In a group, or without a heal chain, every healer needs 95%</li>
+    <li>the main tank has 95% health</li>
     <li>nobody is waiting to be resurrected</li>
     <li>no more than a quarter of the other casters are under 40% mana</li>
 </ul>
 <p>Buffs still going out are named in the line, but GO does not wait for them.</p>
-<p>The time comes from how fast the healers' mana is really climbing. While they spend it on buffs as fast as it comes back, the line says so instead of giving a time.</p>
+<p>The time comes from how fast the mana it waits for is really climbing. While they spend it on buffs as fast as it comes back, the line says so instead of giving a time.</p>
 
 <?php pb_h('pull', 'The pull'); ?>
 <p>All of <?= pb_page('player_bots_pulling', 'Camps and pulling') ?> applies to raids. What is special about them:</p>
@@ -231,7 +234,7 @@ Ready to pull: GO -- healers 12/12 at 95%+ mana (average 99%); tank Borgut 100%.
 <ul>
     <li>casters stand that far back, and healers at least 50. An area spell that reaches further than they can cast from is not worth running from: they stay and heal through it</li>
     <li>nobody but the tank stands in front of it, if it has a breath</li>
-    <li>the resist is kept up between fights</li>
+    <li>the resist is buffed when you target it between fights</li>
 </ul>
 <p>A mob with an area rampage needs no record: casters step out of its reach the first time. So a first try at a new boss is worth something even if you lose it. This server has records for <?php
 $pb_known = pb_rows("SELECT COUNT(*) AS `n` FROM `bot_raid_encounters`");

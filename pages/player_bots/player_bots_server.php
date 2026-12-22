@@ -75,7 +75,7 @@ pb_begin($route, 'For whoever runs the server: what can be tuned, and where it l
         <tr><td>caster_min_range</td><td>Casters and healers stay at least this far away. Do not use it on monsters that resist spells from outside their melee reach.</td></tr>
         <tr><td>avoid_front</td><td>1: nobody but the tank stands in front of it.</td></tr>
         <tr><td>assist_hp</td><td>Damage waits until it is at this percentage of health. 0: as usual.</td></tr>
-        <tr><td>zone, resist_type</td><td>Resist to keep up in that zone: 1 magic, 2 fire, 3 cold, 4 poison, 5 disease.</td></tr>
+        <tr><td>zone, resist_type</td><td>Resist to buff when that monster is targeted: 1 magic, 2 fire, 3 cold, 4 poison, 5 disease. A normal group also keeps it up in that zone with nothing targeted; a raid does not.</td></tr>
         <tr><td>name, notes</td><td>For people.</td></tr>
     </tbody>
 </table>
