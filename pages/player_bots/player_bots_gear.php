@@ -7,6 +7,7 @@ pb_begin($route, 'A recruit comes equipped. Whatever you add is still yours, and
     'rules'  => 'What a bot can wear',
     'take'   => 'Take an item back',
     'vault'  => 'Yours or theirs: the vault',
+    'epic'   => 'How a bot earns its epic',
     'loot'   => 'Who needs this loot?',
     'web'    => 'The Bot Roster web page',
     'weapons'=> 'Weapons, bows and arrows',
@@ -66,6 +67,39 @@ pb_begin($route, 'A recruit comes equipped. Whatever you add is still yours, and
     <li><?= pb_cmd('^vaultlist') ?> prints the vault of the bot you target, with numbers.</li>
     <li><?= pb_cmd('^vaultequip 2') ?> puts number 2 back on. Add a slot number to choose the slot: <?= pb_cmd('^vaultequip 2 14') ?>.</li>
 </ul>
+
+<?php
+pb_h('epic', 'How a bot earns its epic');
+$pb_time = function ($seconds) {
+    $seconds = (int) $seconds;
+    foreach (array(3600 => 'hour', 60 => 'minute') as $size => $unit) {
+        if ($seconds >= $size) {
+            $n = (int) round($seconds / $size);
+            return $n . ' ' . $unit . ($n == 1 ? '' : 's');
+        }
+    }
+    return $seconds . ' seconds';
+};
+if (!pb_rows("SHOW TABLES LIKE 'bot_epic_classes'")) { ?>
+<div class="pb-note"><b>Not set up on this server.</b> The owner has to run <i>utils/sql/git/bots/optional/2026_12_23_bots_epic_contracts.sql</i> from the server source.</div>
+<?php } else { ?>
+<p>A bot of level <?= (int) pb_rule('Bots:EpicMinLevel', 60) ?> can earn the epic of its class. It does the errands, your raid wins one real fight, and the epic is the bot's own: it never goes to you or to another bot. For now this works for <b>warriors</b> and <b>rogues</b>.</p>
+<ol class="pb-steps">
+    <li><b>Start.</b> Target the bot and type <?= pb_cmd('^epic start') ?>.</li>
+    <li><b>Errands.</b> It works on them whenever it is camped, also while you are offline. It needs <?= $pb_time(pb_rule('Bots:EpicErrandSeconds', 172800)) ?> of free time in all. When you call it, it tells you what it has done. It is there for every raid.</li>
+    <li><b>The fight.</b> Then it names one boss. Kill it with the bot in the fight. A bot that dies in that fight still gets its due.</li>
+    <li><b>The end.</b> Travel to the quest NPC it names and type <?= pb_cmd('^epic finish') ?> there. You make this trip once per class. Later bots finish anywhere.</li>
+    <li>The epic is now in the vault of the bot, and it tells you the <?= pb_cmd('^vaultequip 2') ?> to put it on.</li>
+</ol>
+<ul>
+    <li><?= pb_cmd('^epic') ?> shows where the bot stands and how much free time it still needs. <?= pb_cmd('^epic list') ?> shows all of them.</li>
+    <li><b>Reminders:</b> a bot that waits for its boss or its turn-in reminds you when you call it, at most once an hour, and when you come to the zone where it can go on.</li>
+    <li><b>The rogue's General V`ghera has to be called.</b> Take the raid to the place the bot names and type <?= pb_cmd('^epic summon') ?>. If you lose, you can call him again after <?= $pb_time(pb_rule('Bots:EpicSummonCooldownSeconds', 86400)) ?>. He carries no loot.</li>
+    <li><b>Warriors</b> get the two swords. <?= pb_cmd('^epic swap') ?> turns them into the two-hander, and back. Wear both swords, or none, when you do it.</li>
+    <li><?= (int) pb_rule('Bots:EpicMaxContracts', 3) ?> of your bots can be on errands at once. A bot gives up its place when you call it after its errands. If you have finished the real epic quest of a class yourself, its bots do not count.</li>
+    <li>One kill counts for one bot, the one that started first. The same boss counts for you again after <?= $pb_time(pb_rule('Bots:EpicBossCooldownSeconds', 86400)) ?>.</li>
+</ul>
+<?php } ?>
 
 <?php pb_h('loot', 'Who needs this loot?'); ?>
 <p>Bots do not loot. When something dies that carries an item one of them could use, the one that gains the most says so: &ldquo;That ... would be an upgrade for me (chest).&rdquo; Loot it and hand it over with <?= pb_cmd('^invgive') ?>.</p>
