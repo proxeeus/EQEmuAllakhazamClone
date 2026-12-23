@@ -7,8 +7,7 @@ pb_begin($route, 'A recruit comes equipped. Whatever you add is still yours, and
     'rules'  => 'What a bot can wear',
     'take'   => 'Take an item back',
     'vault'  => 'Yours or theirs: the vault',
-    'epic'   => 'How a bot earns its epic',
-    'epicuse'=> 'Epics a bot has to click',
+    'epic'   => 'Epics',
     'loot'   => 'Who needs this loot?',
     'web'    => 'The Bot Roster web page',
     'weapons'=> 'Weapons, bows and arrows',
@@ -69,70 +68,8 @@ pb_begin($route, 'A recruit comes equipped. Whatever you add is still yours, and
     <li><?= pb_cmd('^vaultequip 2') ?> puts number 2 back on. Add a slot number to choose the slot: <?= pb_cmd('^vaultequip 2 14') ?>.</li>
 </ul>
 
-<?php
-pb_h('epic', 'How a bot earns its epic');
-$pb_time = function ($seconds) {
-    $seconds = (int) $seconds;
-    foreach (array(3600 => 'hour', 60 => 'minute') as $size => $unit) {
-        if ($seconds >= $size) {
-            $n = (int) round($seconds / $size);
-            return $n . ' ' . $unit . ($n == 1 ? '' : 's');
-        }
-    }
-    return $seconds . ' seconds';
-};
-if (!pb_rows("SHOW TABLES LIKE 'bot_epic_classes'")) { ?>
-<div class="pb-note"><b>Not set up on this server.</b> The owner has to run <i>utils/sql/git/bots/optional/2026_12_23_bots_epic_contracts.sql</i> from the server source.</div>
-<?php } else {
-    $pb_epic_names = array(1 => 'warriors', 2 => 'clerics', 3 => 'paladins', 4 => 'rangers', 5 => 'Shadow Knights', 6 => 'druids', 7 => 'monks', 8 => 'bards', 9 => 'rogues', 10 => 'shamans', 11 => 'necromancers', 12 => 'wizards', 13 => 'magicians', 14 => 'enchanters');
-    $pb_epic_open = array();
-    foreach (pb_rows("SELECT class FROM bot_epic_classes WHERE enabled = 1 ORDER BY class") as $row) {
-        if (isset($pb_epic_names[(int) $row['class']])) {
-            $pb_epic_open[] = '<b>' . $pb_epic_names[(int) $row['class']] . '</b>';
-        }
-    }
-    $pb_epic_last = array_pop($pb_epic_open);
-?>
-<p>A bot of level <?= (int) pb_rule('Bots:EpicMinLevel', 60) ?> can earn the epic of its class. It does the errands, your raid wins one real fight, and the epic is the bot's own: it never goes to you or to another bot. For now this works for <?= $pb_epic_open ? implode(', ', $pb_epic_open) . ' and ' . $pb_epic_last : $pb_epic_last ?>.</p>
-<ol class="pb-steps">
-    <li><b>Start.</b> Target the bot and type <?= pb_cmd('^epic start') ?>.</li>
-    <li><b>Errands.</b> It works on them whenever it is camped, also while you are offline. It needs <?= $pb_time(pb_rule('Bots:EpicErrandSeconds', 172800)) ?> of free time in all. When you call it, it tells you what it has done. It is there for every raid. In a hurry? See <i>Skip the errands</i> below.</li>
-    <li><b>The fight.</b> Then it names one boss. Kill it with the bot in the fight. A bot that dies in that fight still gets its due.</li>
-    <li><b>The end.</b> Travel to the quest NPC it names and type <?= pb_cmd('^epic finish') ?> there. You make this trip once per class. Later bots finish anywhere.</li>
-    <li>The epic is now in the vault of the bot, and it tells you the <?= pb_cmd('^vaultequip 2') ?> to put it on.</li>
-</ol>
-<ul>
-    <li><?= pb_cmd('^epic') ?> shows where the bot stands and how much free time it still needs. <?= pb_cmd('^epic list') ?> shows all of them.</li>
-    <li><b>In plain words:</b> target the bot and say &ldquo;How is your epic going?&rdquo;. It listens for &ldquo;your epic&rdquo;, with words such as start, call, finish or swap.</li>
-    <li><b>Skip the errands:</b> <?= pb_cmd('^epic pay') ?> tells what it costs, <?= pb_cmd('^epic pay confirm') ?> pays.<?php $pb_skip = (int) pb_rule('Bots:EpicSkipCost', 10000); ?> The bot then buys its pieces from other adventurers<?= $pb_skip ? ' with ' . number_format($pb_skip) . ' of your platinum' : ', for nothing' ?>. You still have to win the fight. It is free for a class whose real epic quest you have finished yourself.</li>
-    <li><b>Reminders:</b> a bot that waits for its boss or its turn-in reminds you when you call it, at most once an hour, and when you come to the zone where it can go on.</li>
-    <li><b>Some bosses have to be called:</b> General V`ghera for rogues, Lhranc for Shadow Knights, Miragul for paladins, Zordak Ragefire for clerics, Vorash for monks and Lord Rak`Ashiir for shamans. Take the raid to the place the bot names and type <?= pb_cmd('^epic summon') ?>. If you lose, you can call the boss again after <?= $pb_time(pb_rule('Bots:EpicSummonCooldownSeconds', 86400)) ?>. A called boss carries no loot.</li>
-    <li><b>Two fights in one:</b> when Zordak Ragefire falls, the dragon he really is takes his place. When Vorash falls, Xenevorash comes. Only the second death counts, so be ready for it.</li>
-    <li><b>Shadow Knights</b> can finish right after the fight: Marl Kastane comes to where Lhranc falls. He also lives in Toxxulia Forest.</li>
-    <li><b>Paladins</b> finish with Irak Altil, who wanders the Plane of Fear. Do not kill him: he takes 8 hours to come back.</li>
-    <li><b>Rangers</b> get two swords: Earthcaller for the main hand, Swiftwind for the off hand.</li>
-    <li><b>Magicians</b> finish in the Plane of Sky. Go to Kihun Solstin there and type <?= pb_cmd('^epic finish') ?>: he calls the Master of Elements, who stays for 3 minutes. The bot tells you where he stands. Walk there and type it again.</li>
-    <li><b>Warriors</b> get the two swords. <?= pb_cmd('^epic swap') ?> turns them into the two-hander, and back. Wear both swords, or none, when you do it.</li>
-    <li><?= (int) pb_rule('Bots:EpicMaxContracts', 3) ?> of your bots can be on errands at once. A bot gives up its place when you call it after its errands. If you have finished the real epic quest of a class yourself, its bots do not count.</li>
-    <li>One kill counts for one bot, the one that started first. The same boss counts for you again after <?= $pb_time(pb_rule('Bots:EpicBossCooldownSeconds', 86400)) ?>.</li>
-</ul>
-<?php } ?>
-
-<?php pb_h('epicuse', 'Epics a bot has to click'); ?>
-<p>Some epics work just by being worn. The epics of eight classes have to be clicked, and a bot that wears one does it by itself. It costs no mana.</p>
-<table class="pb-table">
-    <tr><th>Class</th><th>What the bot does with it</th></tr>
-    <tr><td>Cleric</td><td>Resurrects you with the Water Sprinkler after the fight. Never during one: clerics stay on their heals.</td></tr>
-    <tr><td>Enchanter</td><td>Gives Speed of the Shissar, 66% haste for 30 minutes, to everyone who swings a weapon. It no longer spends mana on its own haste spells, and between fights other enchanters and shamans leave haste to it too. A stronger haste that is already there stays until it runs out.</td></tr>
-    <tr><td>Wizard</td><td>Keeps Barrier of Force on itself between fights.</td></tr>
-    <tr><td>Druid, shaman, necromancer</td><td>Puts its damage over time spell on a mob that will live long enough. A druid or shaman waits while someone needs healing.</td></tr>
-    <tr><td>Monk</td><td>Renews Celestial Tranquility all through a fight.</td></tr>
-    <tr><td>Magician</td><td>Summons the elemental of the Orb of Mastery between fights, in place of a normal pet. Each time, it has to cast Summon Orb to charge the orb again, for 500 mana and at most once in 5 minutes. A pet you chose with <?= pb_cmd('^petsettype') ?> is respected.</td></tr>
-</table>
-<ul>
-    <li><?= pb_cmd('^epic use off') ?> stops this for the bot you target. It then uses its epic only when you order it with <?= pb_cmd('^clickitem 13') ?> (12 for the fists of a monk). An enchanter casts its own hastes again.</li>
-    <li><?= pb_cmd('^epic use on') ?> lets it decide again. The bot remembers your choice when you camp it, and <?= pb_cmd('^epic use') ?> alone tells how it is set.</li>
-</ul>
+<?php pb_h('epic', 'Epics'); ?>
+<p>Your bots can earn the epic of their class. That has its own chapter: <?= pb_page('player_bots_epics', 'Epics') ?>.</p>
 
 <?php pb_h('loot', 'Who needs this loot?'); ?>
 <p>Bots do not loot. When something dies that carries an item one of them could use, the one that gains the most says so: &ldquo;That ... would be an upgrade for me (chest).&rdquo; Loot it and hand it over with <?= pb_cmd('^invgive') ?>.</p>

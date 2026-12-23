@@ -230,7 +230,7 @@ pb_begin($route, 'What each class does by itself, and how to get the most out of
     <li>The stats of their race and class, plus gear and buffs. Good gear makes the same difference as on a player.</li>
     <li>The spells of the 2001 game, cast under its rules: a pause after each spell, fizzles, and slow mana.</li>
     <li>No reagents, no food and drink, no alternate abilities.</li>
-    <li>Items with a click effect only on order, except <?= pb_page('player_bots_gear', 'the epic of its class', 'epicuse') ?>: <?= pb_cmd('^clickitem 13') ?> uses the one in slot 13. Weapon procs work normally.</li>
+    <li>Items with a click effect only on order, except <?= pb_page('player_bots_epics', 'the epic of its class', 'epicuse') ?>: <?= pb_cmd('^clickitem 13') ?> uses the one in slot 13. Weapon procs work normally.</li>
 </ul>
 <?php
 $print_buffer .= pb_end($route);

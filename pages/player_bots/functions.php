@@ -14,6 +14,7 @@ function pb_chapters()
         'player_bots_trading'         => array('Trading', 'Everything PlayerBots buy, sell and enchant, with prices.'),
         'player_bots_orders'          => array('Giving orders', 'Plain words in chat, tells, and the commands you use most.'),
         'player_bots_gear'            => array('Gear and the vault', 'Equip bots, take your items back, what the vault keeps.'),
+        'player_bots_epics'           => array('Epics', 'How your bots earn their epic weapons, class by class.'),
         'player_bots_group'           => array('Group play', 'What a group does by itself, deaths, corpses, experience.'),
         'player_bots_pulling'         => array('Camps and pulling', 'Camps, pull queue, auto-pull, feign death splits.'),
         'player_bots_classes'         => array('Class guide', 'What each class does as a bot and how to use it.'),
