@@ -236,7 +236,7 @@ Ready to pull: GO -- healers 10/12 at 95%+ mana (average 97%, lowest Sorrel 84%)
     <li>nobody but the tank stands in front of it, if it has a breath</li>
     <li>the resist is buffed when you target it between fights</li>
 </ul>
-<p>A mob with an area rampage needs no record: casters step out of its reach the first time. So a first try at a new boss is worth something even if you lose it. This server has records for <?php
+<p>A mob with an area rampage needs no record: casters step out of its reach the first time. If spells also land only up close, as on Derakor and King Tormax, they stand just past the rampage, and druids and shamans heal from further back. So a first try at a new boss is worth something even if you lose it. This server has records for <?php
 $pb_known = pb_rows("SELECT COUNT(*) AS `n` FROM `bot_raid_encounters`");
 echo $pb_known ? (int) $pb_known[0]['n'] : 0;
 ?> mobs so far. The <?= pb_page('player_bots_raid_targets', 'raid targets') ?> page shows them next to each boss, and records can also be <?= pb_page('player_bots_server', 'written by hand', 'encounters') ?>, for example to hold the damage until a boss is at a certain health.</p>
