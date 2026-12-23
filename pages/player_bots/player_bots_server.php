@@ -20,6 +20,7 @@ $pb_rules = array(
     'Epics of bots (^epic)' => array(
         'Bots:EpicMinLevel'              => array(60, 'Lowest level a bot can start at.'),
         'Bots:EpicErrandSeconds'         => array(172800, 'Free time the errands take, in seconds. 0 = none.'),
+        'Bots:EpicSkipCost'              => array(10000, 'Platinum that skips the errands (^epic pay). 0 = free.'),
         'Bots:EpicMaxContracts'          => array(3, 'Bots on errands at once, per player.'),
         'Bots:EpicBossCooldownSeconds'   => array(86400, 'Seconds before a boss counts again for the same player.'),
         'Bots:EpicSummonCooldownSeconds' => array(86400, 'Seconds before a bot can call its boss again.'),
