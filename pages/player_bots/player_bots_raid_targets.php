@@ -32,7 +32,7 @@ $pb_targets = array(
     )),
     'velious_cities' => array('Velious: Kael, Thurgadin and Skyshrine', array(
         113071 => 'Kael Drakkel. The Avatar of War follows its death.',
-        113118 => 'Casts nothing, so no resist buffs are needed. All of his damage is melee, and his area rampage is why casters stand back.',
+        113118 => 'Casts nothing, so no resist buffs are needed. All of his damage is melee, and his area rampage reaches almost as far as spells land on him.',
         113215 => '',
         113341 => '',
         113457 => '',
@@ -114,7 +114,9 @@ function pb_target_advice($npc, $casts, $resists, $ae_types)
     $has = function ($id) use ($abilities) { return isset($abilities[$id]); };
 
     $out = array();
-    if ($has(4)) {
+    if ($has(4) && $has(26)) {
+        $out[] = '<b>Area rampage, and it resists every spell cast from outside its melee reach.</b> The casters stand in the narrow strip between the two by themselves; healers, druids and shamans included, stay further back. Hold it still: every step it takes moves that strip.';
+    } else if ($has(4)) {
         $out[] = '<b>Area rampage.</b> Hits everyone near it. Casters and healers step out of its reach by themselves; leave them there.';
     } else if ($has(3)) {
         $out[] = '<b>Rampage.</b> Also hits another raid member, wherever that one stands. Leave a healer in every group.';
@@ -125,7 +127,7 @@ function pb_target_advice($npc, $casts, $resists, $ae_types)
     if ($has(12)) {
         $out[] = '<b>Cannot be slowed.</b> It hits at full speed all fight: more clerics, not more slowers.';
     }
-    if ($has(26)) {
+    if ($has(26) && !$has(4)) {
         $out[] = '<b>Resists every spell cast from outside its melee reach.</b> The casters move in by themselves; the clerics stay back with the tank in reach.';
     }
     if ($has(27)) {
