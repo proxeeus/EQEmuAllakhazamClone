@@ -17,6 +17,14 @@ $pb_rules = array(
         'Bots:EraSpecialization'         => array('true', 'Only one casting specialization above 50.'),
         'Bots:EraAbilityReuse'           => array('true', 'Kick, bash, backstab and taunt as often as on the 2001 client.'),
     ),
+    'Epics of bots (^epic)' => array(
+        'Bots:EpicMinLevel'              => array(60, 'Lowest level a bot can start at.'),
+        'Bots:EpicErrandSeconds'         => array(172800, 'Free time the errands take, in seconds. 0 = none.'),
+        'Bots:EpicMaxContracts'          => array(3, 'Bots on errands at once, per player.'),
+        'Bots:EpicBossCooldownSeconds'   => array(86400, 'Seconds before a boss counts again for the same player.'),
+        'Bots:EpicSummonCooldownSeconds' => array(86400, 'Seconds before a bot can call its boss again.'),
+        'Bots:EpicSummonedBossSeconds'   => array(1800, 'Seconds until a called boss leaves, if nobody fights it.'),
+    ),
     'PlayerBots in the world' => array(
         'PlayerBots:InviteLevelGap'           => array(5, 'Levels between you and a PlayerBot you can recruit.'),
         'PlayerBots:PlayerBotMaxLevel'        => array(60, 'Highest level a PlayerBot can have.'),
@@ -118,6 +126,7 @@ VALUES
         <tr><td>playerbot_trades</td><td>Everything on the <?= pb_page('player_bots_trading', 'Trading') ?> page</td></tr>
         <tr><td>playerbot_chat_*</td><td>What they understand and say</td></tr>
         <tr><td>bot_data, bot_inventories, bot_vault</td><td>The bots of players, their gear and vaults</td></tr>
+        <tr><td>bot_epic_contracts, bot_epic_classes, bot_epic_bosses, bot_epic_steps, bot_epic_finished</td><td>Epics of bots: who is how far, and per class the items, bosses, errands and quest NPC</td></tr>
         <tr><td>bot_raid_roster</td><td>Raid rosters</td></tr>
         <tr><td>bot_spells_entries, bot_spell_settings, bot_spell_casting_chances</td><td>Which spells each class uses, the settings of single bots, and how stances change them</td></tr>
         <tr><td>bot_command_settings</td><td>Access level and other names of every command</td></tr>

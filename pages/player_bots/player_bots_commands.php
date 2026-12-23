@@ -95,6 +95,7 @@ $pb_commands = array(
         'inventoryremove' => array('^inventoryremove 13', 'Take off what is in that slot: yours comes back, the bot\'s own goes to its vault.'),
         'vaultlist'      => array('^vaultlist', 'What is in the vault of the bot.'),
         'vaultequip'     => array('^vaultequip 2|^vaultequip 2 14', 'Put on something from the vault, in a slot of your choice.'),
+        'epic'           => array('^epic|^epic start|^epic summon|^epic finish|^epic swap|^epic list', 'The bot you target earns the epic of its class. Alone, it tells where the bot stands.'),
         'itemuse'        => array('^itemuse|^itemuse empty', 'Who can use the item on your cursor? With empty: only those with a free slot.'),
     ),
     'Choosing spells' => array(
