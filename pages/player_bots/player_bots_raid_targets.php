@@ -127,6 +127,9 @@ function pb_target_advice($npc, $casts, $resists, $ae_types)
     if ($has(12)) {
         $out[] = '<b>Cannot be slowed.</b> It hits at full speed all fight: more clerics, not more slowers.';
     }
+    if ($has(20)) {
+        $out[] = '<b>Immune to magic.</b> No harmful spell lands on it. The casters save their mana, so melee and pets do the killing.';
+    }
     if ($has(26) && !$has(4)) {
         $out[] = '<b>Resists every spell cast from outside its melee reach.</b> The casters move in by themselves; the clerics stay back with the tank in reach.';
     }
