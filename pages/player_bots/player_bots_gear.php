@@ -82,8 +82,17 @@ $pb_time = function ($seconds) {
 };
 if (!pb_rows("SHOW TABLES LIKE 'bot_epic_classes'")) { ?>
 <div class="pb-note"><b>Not set up on this server.</b> The owner has to run <i>utils/sql/git/bots/optional/2026_12_23_bots_epic_contracts.sql</i> from the server source.</div>
-<?php } else { ?>
-<p>A bot of level <?= (int) pb_rule('Bots:EpicMinLevel', 60) ?> can earn the epic of its class. It does the errands, your raid wins one real fight, and the epic is the bot's own: it never goes to you or to another bot. For now this works for <b>warriors</b> and <b>rogues</b>.</p>
+<?php } else {
+    $pb_epic_names = array(1 => 'warriors', 2 => 'clerics', 3 => 'paladins', 4 => 'rangers', 5 => 'Shadow Knights', 6 => 'druids', 7 => 'monks', 8 => 'bards', 9 => 'rogues', 10 => 'shamans', 11 => 'necromancers', 12 => 'wizards', 13 => 'magicians', 14 => 'enchanters');
+    $pb_epic_open = array();
+    foreach (pb_rows("SELECT class FROM bot_epic_classes WHERE enabled = 1 ORDER BY class") as $row) {
+        if (isset($pb_epic_names[(int) $row['class']])) {
+            $pb_epic_open[] = '<b>' . $pb_epic_names[(int) $row['class']] . '</b>';
+        }
+    }
+    $pb_epic_last = array_pop($pb_epic_open);
+?>
+<p>A bot of level <?= (int) pb_rule('Bots:EpicMinLevel', 60) ?> can earn the epic of its class. It does the errands, your raid wins one real fight, and the epic is the bot's own: it never goes to you or to another bot. For now this works for <?= $pb_epic_open ? implode(', ', $pb_epic_open) . ' and ' . $pb_epic_last : $pb_epic_last ?>.</p>
 <ol class="pb-steps">
     <li><b>Start.</b> Target the bot and type <?= pb_cmd('^epic start') ?>.</li>
     <li><b>Errands.</b> It works on them whenever it is camped, also while you are offline. It needs <?= $pb_time(pb_rule('Bots:EpicErrandSeconds', 172800)) ?> of free time in all. When you call it, it tells you what it has done. It is there for every raid.</li>
@@ -94,7 +103,10 @@ if (!pb_rows("SHOW TABLES LIKE 'bot_epic_classes'")) { ?>
 <ul>
     <li><?= pb_cmd('^epic') ?> shows where the bot stands and how much free time it still needs. <?= pb_cmd('^epic list') ?> shows all of them.</li>
     <li><b>Reminders:</b> a bot that waits for its boss or its turn-in reminds you when you call it, at most once an hour, and when you come to the zone where it can go on.</li>
-    <li><b>The rogue's General V`ghera has to be called.</b> Take the raid to the place the bot names and type <?= pb_cmd('^epic summon') ?>. If you lose, you can call him again after <?= $pb_time(pb_rule('Bots:EpicSummonCooldownSeconds', 86400)) ?>. He carries no loot.</li>
+    <li><b>Some bosses have to be called:</b> General V`ghera for rogues, Lhranc for Shadow Knights and Miragul for paladins. Take the raid to the place the bot names and type <?= pb_cmd('^epic summon') ?>. If you lose, you can call the boss again after <?= $pb_time(pb_rule('Bots:EpicSummonCooldownSeconds', 86400)) ?>. A called boss carries no loot.</li>
+    <li><b>Shadow Knights</b> can finish right after the fight: Marl Kastane comes to where Lhranc falls. He also lives in Toxxulia Forest.</li>
+    <li><b>Paladins</b> finish with Irak Altil, who wanders the Plane of Fear. Do not kill him: he takes 8 hours to come back.</li>
+    <li><b>Rangers</b> get two swords: Earthcaller for the main hand, Swiftwind for the off hand.</li>
     <li><b>Warriors</b> get the two swords. <?= pb_cmd('^epic swap') ?> turns them into the two-hander, and back. Wear both swords, or none, when you do it.</li>
     <li><?= (int) pb_rule('Bots:EpicMaxContracts', 3) ?> of your bots can be on errands at once. A bot gives up its place when you call it after its errands. If you have finished the real epic quest of a class yourself, its bots do not count.</li>
     <li>One kill counts for one bot, the one that started first. The same boss counts for you again after <?= $pb_time(pb_rule('Bots:EpicBossCooldownSeconds', 86400)) ?>.</li>
