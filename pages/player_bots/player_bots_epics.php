@@ -98,7 +98,7 @@ $pb_epic_names = array(1 => 'Warrior', 2 => 'Cleric', 3 => 'Paladin', 4 => 'Rang
     <tr><td>Enchanter</td><td>Gives Speed of the Shissar, 66% haste for 30 minutes, to everyone who swings a weapon. It no longer spends mana on its own haste spells, and between fights other enchanters and shamans leave haste to it too. A stronger haste that is already there stays until it runs out.</td></tr>
     <tr><td>Wizard</td><td>Keeps Barrier of Force on itself between fights.</td></tr>
     <tr><td>Druid, shaman, necromancer</td><td>Puts its damage over time spell on a mob that will live long enough. A druid or shaman waits while someone needs healing.</td></tr>
-    <tr><td>Monk</td><td>Renews Celestial Tranquility all through a fight.</td></tr>
+    <tr><td>Monk</td><td>Renews Celestial Tranquility (40% haste, attack and armor) all through a fight. It takes the place of Strength of Nature and similar attack buffs, so a monk that has one of those and a haste of 40% or more keeps them and does not click.</td></tr>
     <tr><td>Magician</td><td>Summons the elemental of the Orb of Mastery between fights, in place of a normal pet. Each time, it has to cast Summon Orb to charge the orb again, for 500 mana and at most once in 5 minutes. A pet you chose with <?= pb_cmd('^petsettype') ?> is respected.</td></tr>
 </table>
 <ul>
