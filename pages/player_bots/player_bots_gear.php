@@ -69,7 +69,7 @@ pb_begin($route, 'A recruit comes equipped. Whatever you add is still yours, and
 </ul>
 
 <?php pb_h('epic', 'Epics'); ?>
-<p>Your bots can earn the epic of their class. That has its own chapter: <?= pb_page('player_bots_epics', 'Epics') ?>. Any of them can also earn the last <?= pb_page('player_bots_shawl', 'Coldain prayer shawl') ?>.</p>
+<p>Your bots can earn the epic of their class. That has its own chapter: <?= pb_page('player_bots_epics', 'Epics') ?>. Any of them can also earn the <?= pb_page('player_bots_ring', '10th Coldain ring') ?> and the last <?= pb_page('player_bots_shawl', 'Coldain prayer shawl') ?>.</p>
 
 <?php pb_h('loot', 'Who needs this loot?'); ?>
 <p>Bots do not loot. When something dies that carries an item one of them could use, the one that gains the most says so: &ldquo;That ... would be an upgrade for me (chest).&rdquo; Loot it and hand it over with <?= pb_cmd('^invgive') ?>.</p>

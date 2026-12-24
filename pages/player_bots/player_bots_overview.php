@@ -44,6 +44,6 @@ pb_begin($route, 'Norrath is full of adventurers here, even when you are the onl
 
 <?php pb_h('why', 'Why this exists'); ?>
 <p>Playing EverQuest alone on your own server means walking through beautiful, empty zones. The usual EQEmu bots help, but they start naked, and dressing one takes a long time. Dressing a raid is hopeless. PlayerBots answer both: the zones are alive, and whoever you recruit arrives with equipment that fits their level.</p>
-<p>That equipment stays with the bot. You can improve it, but you cannot strip a recruit and sell its things: see <?= pb_page('player_bots_gear', 'Gear and the vault') ?>. At level <?= (int) pb_rule('Bots:EpicMinLevel', 60) ?> it can also earn the epic of its class: see <?= pb_page('player_bots_epics', 'Epics') ?>. Another long quest it can do for itself is the <?= pb_page('player_bots_shawl', 'Coldain prayer shawl') ?>.</p>
+<p>That equipment stays with the bot. You can improve it, but you cannot strip a recruit and sell its things: see <?= pb_page('player_bots_gear', 'Gear and the vault') ?>. At level <?= (int) pb_rule('Bots:EpicMinLevel', 60) ?> it can also earn the epic of its class: see <?= pb_page('player_bots_epics', 'Epics') ?>. Two more long quests it can do for itself are the <?= pb_page('player_bots_ring', '10th Coldain ring') ?> and the <?= pb_page('player_bots_shawl', 'Coldain prayer shawl') ?>.</p>
 <?php
 $print_buffer .= pb_end($route);

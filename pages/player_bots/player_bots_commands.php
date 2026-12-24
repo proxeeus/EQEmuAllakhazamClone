@@ -96,6 +96,7 @@ $pb_commands = array(
         'vaultlist'      => array('^vaultlist', 'What is in the vault of the bot.'),
         'vaultequip'     => array('^vaultequip 2|^vaultequip 2 14', 'Put on something from the vault, in a slot of your choice.'),
         'epic'           => array('^epic|^epic start|^epic pay|^epic summon|^epic finish|^epic swap|^epic use off|^epic list', 'The bot you target earns the epic of its class. Alone, it tells where the bot stands. More in the chapter Epics.'),
+        'ring'           => array('^ring|^ring start|^ring pay|^ring summon|^ring finish|^ring list', 'The bot you target earns the Ring of Dain Frostreaver IV. Alone, it tells where the bot stands. More in the chapter Coldain ring.'),
         'shawl'          => array('^shawl|^shawl start|^shawl pay|^shawl finish|^shawl list', 'The bot you target earns the Runed Coldain Prayer Shawl. Alone, it tells where the bot stands. More in the chapter Prayer shawl.'),
         'itemuse'        => array('^itemuse|^itemuse empty', 'Who can use the item on your cursor? With empty: only those with a free slot.'),
     ),
