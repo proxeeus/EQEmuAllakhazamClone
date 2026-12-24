@@ -74,7 +74,7 @@ pb_begin($route, 'From the first recruit to the first hunt.', array(
     <li><b>Sending one away:</b> target it and type <?= pb_cmd('^botcamp') ?>. <?= pb_cmd('^spawn Borgut') ?> calls it back, anywhere, at full health and mana.</li>
     <li><b>Your bots:</b> <?= pb_cmd('^botlist') ?> prints them.</li>
 </ul>
-<div class="pb-note"><b>For good:</b> <?= pb_cmd('^botdelete') ?> destroys the bot you target with the gear it came with and its vault. It refuses while the bot still wears something you gave it. If the bot has its epic or its prayer shawl, or is working on one, it warns you first.</div>
+<div class="pb-note"><b>For good:</b> <?= pb_cmd('^botdelete') ?> destroys the bot you target with the gear it came with and its vault. It refuses while the bot still wears something you gave it. If the bot has its epic, its Coldain ring or its prayer shawl, or is working on one, it warns you first.</div>
 
 <?php pb_h('limits', 'Limits'); ?>
 <ul>

@@ -26,11 +26,13 @@ $pb_rules = array(
         'Bots:EpicSummonCooldownSeconds' => array(86400, 'Seconds before a bot can call its boss again.'),
         'Bots:EpicSummonedBossSeconds'   => array(1800, 'Seconds until a called boss leaves, if nobody fights it.'),
     ),
-    'Prayer shawls of bots (^shawl)' => array(
+    'Coldain rings and prayer shawls of bots (^ring, ^shawl)' => array(
         'Bots:EventMinLevel'             => array(60, 'Lowest level a bot can start at.'),
         'Bots:EventMaxContracts'         => array(3, 'Bots on errands at once, per player. Epics are counted apart.'),
-        'Bots:ShawlErrandSeconds'        => array(345600, 'Free time the errands take, in seconds. 0 = none.'),
-        'Bots:ShawlSkipCost'             => array(20000, 'Platinum that skips the errands (^shawl pay). 0 = free.'),
+        'Bots:RingErrandSeconds'         => array(172800, 'Free time the errands for a ring take, in seconds. 0 = none.'),
+        'Bots:RingSkipCost'              => array(10000, 'Platinum that skips them (^ring pay). 0 = free.'),
+        'Bots:ShawlErrandSeconds'        => array(345600, 'Free time the errands for a shawl take, in seconds. 0 = none.'),
+        'Bots:ShawlSkipCost'             => array(20000, 'Platinum that skips them (^shawl pay). 0 = free.'),
     ),
     'PlayerBots in the world' => array(
         'PlayerBots:InviteLevelGap'           => array(5, 'Levels between you and a PlayerBot you can recruit.'),
@@ -134,7 +136,7 @@ VALUES
         <tr><td>playerbot_chat_*</td><td>What they understand and say</td></tr>
         <tr><td>bot_data, bot_inventories, bot_vault</td><td>The bots of players, their gear and vaults</td></tr>
         <tr><td>bot_epic_contracts, bot_epic_classes, bot_epic_bosses, bot_epic_steps, bot_epic_finished</td><td>Epics of bots: who is how far, and per class the items, bosses, errands and quest NPC</td></tr>
-        <tr><td>bot_event_contracts, bot_event_defs, bot_event_bosses, bot_event_steps, bot_event_finished</td><td>Prayer shawls of bots: who is how far, and the item, fight, errands and quest NPC</td></tr>
+        <tr><td>bot_event_contracts, bot_event_defs, bot_event_bosses, bot_event_steps, bot_event_finished</td><td>Coldain rings and prayer shawls of bots: who is how far, and the item, fight, errands and quest NPC</td></tr>
         <tr><td>bot_raid_roster</td><td>Raid rosters</td></tr>
         <tr><td>bot_spells_entries, bot_spell_settings, bot_spell_casting_chances</td><td>Which spells each class uses, the settings of single bots, and how stances change them</td></tr>
         <tr><td>bot_command_settings</td><td>Access level and other names of every command</td></tr>

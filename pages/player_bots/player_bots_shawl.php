@@ -28,7 +28,7 @@ if (!$pb_shawl_ready) { ?>
     <li><?= pb_cmd('^shawl') ?> shows where the bot stands. <?= pb_cmd('^shawl list') ?> shows all of them.</li>
     <li><b>In plain words:</b> target the bot and say &ldquo;How is your shawl going?&rdquo;.</li>
     <li><b>Reminders:</b> a bot that waits for the fight or for Borannin reminds you when you call it, at most once an hour, and when you come to the zone where it can go on.</li>
-    <li>A bot can work on its shawl and on its <?= pb_page('player_bots_epics', 'epic') ?> at the same time. The free time counts for both.</li>
+    <li>A bot can work on its shawl, its <?= pb_page('player_bots_ring', 'Coldain ring') ?> and its <?= pb_page('player_bots_epics', 'epic') ?> at the same time. The free time counts for all of them.</li>
 </ul>
 
 <?php pb_h('fight', 'The fight in Kael'); ?>
@@ -44,7 +44,7 @@ if (!$pb_shawl_ready) { ?>
 
 <?php pb_h('limits', 'Limits'); ?>
 <ul>
-    <li><?= (int) pb_rule('Bots:EventMaxContracts', 3) ?> of your bots can be on errands at once, next to those that work on an epic. A bot gives up its place when you call it after its errands. If you have finished the real shawl quest yourself, there is no limit.</li>
+    <li><?= (int) pb_rule('Bots:EventMaxContracts', 3) ?> errands for shawls and <?= pb_page('player_bots_ring', 'Coldain rings') ?> can go on at once, next to those for epics. A bot gives up its place when you call it after its errands. If you have finished the real shawl quest yourself, there is no limit.</li>
     <li>A bot that already has the shawl, also one you lent it, cannot start.</li>
 </ul>
 <?php
