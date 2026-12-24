@@ -15,6 +15,7 @@ function pb_chapters()
         'player_bots_orders'          => array('Giving orders', 'Plain words in chat, tells, and the commands you use most.'),
         'player_bots_gear'            => array('Gear and the vault', 'Equip bots, take your items back, what the vault keeps.'),
         'player_bots_epics'           => array('Epics', 'How your bots earn their epic weapons, class by class.'),
+        'player_bots_shawl'           => array('Prayer shawl', 'How your bots earn the last Coldain prayer shawl.'),
         'player_bots_group'           => array('Group play', 'What a group does by itself, deaths, corpses, experience.'),
         'player_bots_pulling'         => array('Camps and pulling', 'Camps, pull queue, auto-pull, feign death splits.'),
         'player_bots_classes'         => array('Class guide', 'What each class does as a bot and how to use it.'),
@@ -51,6 +52,20 @@ function pb_rule_on($name, $default)
     $value = strtolower(trim(pb_rule($name, $default ? 'true' : 'false')));
 
     return in_array($value, array('true', '1', 'on', 'yes', 'enabled'));
+}
+
+/** 172800 => "48 hours" */
+function pb_time($seconds)
+{
+    $seconds = (int) $seconds;
+    foreach (array(3600 => 'hour', 60 => 'minute') as $size => $unit) {
+        if ($seconds >= $size) {
+            $n = (int) round($seconds / $size);
+            return $n . ' ' . $unit . ($n == 1 ? '' : 's');
+        }
+    }
+
+    return $seconds . ' seconds';
 }
 
 /** Rows of a query, or an empty array when the table is missing on this server. */

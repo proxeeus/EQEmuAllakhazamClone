@@ -11,16 +11,6 @@ pb_begin($route, 'Your bots can earn their epic weapons. They run the errands th
     'epicuse' => 'Epics a bot has to click',
 ));
 
-$pb_time = function ($seconds) {
-    $seconds = (int) $seconds;
-    foreach (array(3600 => 'hour', 60 => 'minute') as $size => $unit) {
-        if ($seconds >= $size) {
-            $n = (int) round($seconds / $size);
-            return $n . ' ' . $unit . ($n == 1 ? '' : 's');
-        }
-    }
-    return $seconds . ' seconds';
-};
 $pb_epic_ready = (bool) pb_rows("SHOW TABLES LIKE 'bot_epic_classes'");
 
 pb_h('epic', 'How a bot earns its epic');
@@ -30,7 +20,7 @@ if (!$pb_epic_ready) { ?>
 <p>A bot of level <?= (int) pb_rule('Bots:EpicMinLevel', 60) ?> can earn the epic of its class. The epic is the bot's own: it never goes to you or to another bot.</p>
 <ol class="pb-steps">
     <li><b>Start.</b> Target the bot and type <?= pb_cmd('^epic start') ?>.</li>
-    <li><b>Errands.</b> It works on them whenever it is camped, also while you are offline. It needs <?= $pb_time(pb_rule('Bots:EpicErrandSeconds', 172800)) ?> of free time in all. When you call it, it tells you what it has done. It is there for every raid. In a hurry? See <a href="#pay">skip the errands</a>.</li>
+    <li><b>Errands.</b> It works on them whenever it is camped, also while you are offline. It needs <?= pb_time(pb_rule('Bots:EpicErrandSeconds', 172800)) ?> of free time in all. When you call it, it tells you what it has done. It is there for every raid. In a hurry? See <a href="#pay">skip the errands</a>.</li>
     <li><b>The fight.</b> Then it names one boss. Kill it with your raid while the bot is there: healers count too, even if they never had to heal. A bot that dies in that fight still gets its due.</li>
     <li><b>The end.</b> Travel to the quest NPC it names and type <?= pb_cmd('^epic finish') ?> there. You make this trip once per class. Later bots finish anywhere.</li>
     <li>The epic is now in the vault of the bot, and it tells you the <?= pb_cmd('^vaultequip 2') ?> to put it on.</li>
@@ -68,9 +58,9 @@ $pb_epic_names = array(1 => 'Warrior', 2 => 'Cleric', 3 => 'Paladin', 4 => 'Rang
 
 <?php pb_h('fight', 'The fight'); ?>
 <ul>
-    <li><b>Some bosses have to be called.</b> The table shows which. Take the raid to the place the bot names and type <?= pb_cmd('^epic summon') ?>. If you lose, you can call the boss again after <?= $pb_time(pb_rule('Bots:EpicSummonCooldownSeconds', 86400)) ?>. A called boss carries no loot.</li>
+    <li><b>Some bosses have to be called.</b> The table shows which. Take the raid to the place the bot names and type <?= pb_cmd('^epic summon') ?>. If you lose, you can call the boss again after <?= pb_time(pb_rule('Bots:EpicSummonCooldownSeconds', 86400)) ?>. A called boss carries no loot.</li>
     <li><b>Two fights in one:</b> when Zordak Ragefire falls, the dragon he really is takes his place. When Vorash falls, Xenevorash comes. Only the second death counts, so be ready for it: the dragon can fear your raid the moment he appears.</li>
-    <li>One kill counts for one bot, the one that started first. The same boss counts for you again after <?= $pb_time(pb_rule('Bots:EpicBossCooldownSeconds', 86400)) ?>.</li>
+    <li>One kill counts for one bot, the one that started first. The same boss counts for you again after <?= pb_time(pb_rule('Bots:EpicBossCooldownSeconds', 86400)) ?>.</li>
 </ul>
 
 <?php pb_h('classes', 'Good to know for your class'); ?>
