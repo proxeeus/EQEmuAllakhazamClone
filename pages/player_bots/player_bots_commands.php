@@ -153,6 +153,7 @@ $pb_commands = array(
         'botface'        => array('^botface 3', 'Face, 0 to 7.'),
         'botdyearmor'    => array('^botdyearmor 1 255 0 0', 'Dye armor: part, then red, green, blue from 0 to 255. Parts: 0 head, 1 chest, 2 arms, 3 wrists, 4 hands, 5 legs, 6 feet.'),
         'botsurname'     => array('^botsurname Ironfist|^botsurname -remove', 'Give the bot a last name.'),
+        'botinspectmessage' => array('^botinspectmessage set target|^botinspectmessage clear target', 'Text in the bot\'s inspect window. Right-click yourself, type the text, right-click yourself again, then use the command: the bot gets a copy.'),
     ),
     'For game masters' => array(
         'timer'          => array('^timer clear spell all', 'Show, set or clear the timers of a bot.'),
@@ -199,7 +200,7 @@ pb_begin($route, 'Type them in the chat line, in lower case. Where no bot is nam
         <tr><td>^food, ^drink</td><td>The bot casts, you get nothing.</td><td></td></tr>
         <tr><td>^botoutofcombat</td><td>No effect.</td><td></td></tr>
         <tr><td>^track, ^inventorywindow, ^spellinfo, ^viewcombos</td><td>They open a window that the 2001 client does not have.</td><td><?= pb_cmd('^inventorylist') ?>, <?= pb_cmd('^spellshow') ?></td></tr>
-        <tr><td>^bothaircolor, ^bothairstyle, ^botbeardcolor, ^botbeardstyle, ^boteyes, ^bottogglehelm, ^bottitle, ^botsuffix, ^botinspectmessage</td><td>Saved, but the 2001 client does not show them.</td><td><?= pb_cmd('^botface 3') ?>, <?= pb_cmd('^botsurname Ironfist') ?></td></tr>
+        <tr><td>^bothaircolor, ^bothairstyle, ^botbeardcolor, ^botbeardstyle, ^boteyes, ^bottogglehelm, ^bottitle, ^botsuffix</td><td>Saved, but the 2001 client does not show them.</td><td><?= pb_cmd('^botface 3') ?>, <?= pb_cmd('^botsurname Ironfist') ?></td></tr>
         <tr><td>^botdetails, ^botheritage, ^bottattoo, ^botwoad</td><td>Made for later races, or not visible.</td><td></td></tr>
     </tbody>
 </table>
