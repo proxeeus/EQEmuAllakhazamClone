@@ -10,6 +10,7 @@ pb_begin($route, 'Most of the time bots need no orders. When you want something,
     'travel'   => 'Ports, speed and other travel help',
     'heal'     => 'Cures, resurrection, evacuation',
     'voice'    => 'What bots say',
+    'guild'    => 'Bots in your guild',
     'hotkeys'  => 'Orders worth a hotkey',
 ));
 ?>
@@ -140,7 +141,15 @@ pb_begin($route, 'Most of the time bots need no orders. When you want something,
 <ul>
     <li><?= pb_cmd('^chat on') ?> for the bot you target, <?= pb_cmd('^chatall on') ?> for all that are out. <?= pb_cmd('^chatstatus') ?> shows who talks.</li>
     <li>A bot with chat on answers in group chat and zone chat, congratulates you on a level, and answers <?= pb_cmd('mana check') ?> with its real mana.</li>
+    <li>Bots also talk to each other: short conversations about the zone you are in, the monster you just killed, their gear, or you. Say something while they talk and they let you speak first.</li>
     <li>In a raid, the working lines of your bots (pulling, resurrecting) come to you as tells.</li>
+</ul>
+
+<?php pb_h('guild', 'Bots in your guild'); ?>
+<ul>
+    <li>No guild yet? <?= pb_cmd('#guildcreate My Guild') ?> makes one with you as its leader.</li>
+    <li><?= pb_cmd('^guildinvite') ?> takes the bot you target into it, <?= pb_cmd('^guildinvite all') ?> every bot you own. The invite button works on a bot too. <?= pb_cmd('^guildremove') ?> undoes it.</li>
+    <li>Bots with chat on use guild chat. They answer you, congratulate, complain about loot, and every guild member reads it in any zone.</li>
 </ul>
 
 <?php pb_h('hotkeys', 'Orders worth a hotkey'); ?>

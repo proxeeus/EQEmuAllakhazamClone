@@ -18,8 +18,8 @@ $pb_commands = array(
         'stats'          => array('^stats', 'All numbers of the bot you target.'),
         'botdelete'      => array('^botdelete', 'Destroy the bot you target for good, without asking again.'),
         'botupdate'      => array('^botupdate', 'Bring all bots to your level. Rarely needed, they follow it by themselves.'),
-        'guildinvite'    => array('^guildinvite', 'Give the bot your guild tag.'),
-        'guildremove'    => array('^guildremove', 'Take it away again.'),
+        'guildinvite'    => array('^guildinvite|^guildinvite all', 'Take the bot you target, or every bot you own, into your guild.'),
+        'guildremove'    => array('^guildremove|^guildremove all', 'Out of the guild again.'),
         'botclone'       => array('^botclone Newname', 'Copy the bot you target with all its gear.'),
     ),
     'Group and raid' => array(
