@@ -38,7 +38,7 @@ pb_begin($route, 'The adventurers you meet out there are not yours and take no o
 <?php pb_h('spot', 'Player or PlayerBot?'); ?>
 <ul>
     <li>Hail it. PlayerBots answer with a trader's or an adventurer's speech.</li>
-    <li>A guild tag tells you nothing: about half of them wear one, for show.</li>
+    <li>A guild tag tells you nothing: about half of them wear one, for show. It stays the same for as long as you can meet that PlayerBot.</li>
     <li>Asked if they are bots, they will not deny it.</li>
 </ul>
 
