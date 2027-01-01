@@ -22,7 +22,7 @@ if (!$pb_epic_ready) { ?>
     <li><b>Start.</b> Target the bot and type <?= pb_cmd('^epic start') ?>.</li>
     <li><b>Errands.</b> It works on them whenever it is camped, also while you are offline. It needs <?= pb_time(pb_rule('Bots:EpicErrandSeconds', 172800)) ?> of free time in all. When you call it, it tells you what it has done. It is there for every raid. In a hurry? See <a href="#pay">skip the errands</a>.</li>
     <li><b>The fight.</b> Then it names one boss. Kill it with your raid while the bot is there: healers count too, even if they never had to heal. A bot that dies in that fight still gets its due.</li>
-    <li><b>The end.</b> Travel to the quest NPC it names and type <?= pb_cmd('^epic finish') ?> there. You make this trip once per class. Later bots finish anywhere.</li>
+    <li><b>The end.</b> Travel to the quest NPC it names and type <?= pb_cmd('^epic finish') ?> there. You make this trip once per class.<?php $pb_trip = (int) pb_rule('Bots:EpicTripSeconds', 21600); ?> For later bots of that class you can type it anywhere<?= $pb_trip ? ': they go alone when you camp them, and have their epic after ' . pb_time($pb_trip) . ' of free time. Until then they are there for every raid' : '' ?>.</li>
     <li>The epic is now in the vault of the bot, and it tells you the <?= pb_cmd('^vaultequip 2') ?> to put it on.</li>
 </ol>
 <ul>
